@@ -165,3 +165,63 @@ func DeleteProveedorJuridico(id int) (err error) {
 	}
 	return
 }
+
+// UpdateProveedorJuridicoFields updates only the specified columns.
+func UpdateProveedorJuridicoFields(m *ProveedorJuridico, columns []string) error {
+	if m == nil || m.Id <= 0 {
+		return errors.New("invalid proveedor juridico ID")
+	}
+
+	if len(columns) == 0 {
+		return errors.New("no columns specified for update")
+	}
+
+	allowedColumns := map[string]bool{
+		"procedencia_empresa_id": true,
+		"ciudad_origen_id":       true,
+		"pais_origen_id":         true,
+		"codigo_postal":          true,
+		"tipo_conformacion_id":   true,
+		"exclusividad_producto":  true,
+		"regimen_contributivo":   true,
+		"pyme":                   true,
+		"registro_mercantil":     true,
+		"sujeto_retencion":       true,
+		"agente_retenedor":       true,
+		"responsable_ica":        true,
+		"responsable_iva":        true,
+		"fecha_modificacion":     true,
+	}
+
+	seenColumns := make(map[string]bool)
+
+	for _, column := range columns {
+		if !allowedColumns[column] {
+			return fmt.Errorf("column not allowed for update: %s", column)
+		}
+
+		if seenColumns[column] {
+			return fmt.Errorf("duplicate column in update: %s", column)
+		}
+
+		seenColumns[column] = true
+	}
+
+	o := orm.NewOrm()
+
+	existing := ProveedorJuridico{Id: m.Id}
+	if err := o.Read(&existing); err != nil {
+		return err
+	}
+
+	num, err := o.Update(m, columns...)
+	if err != nil {
+		return err
+	}
+
+	if num == 0 {
+		return errors.New("no proveedor juridico record was updated")
+	}
+
+	return nil
+}

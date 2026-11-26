@@ -32,6 +32,7 @@ func init() {
 			beego.NSInclude(
 				&controllers.ProveedorJuridicoController{},
 			),
+			beego.NSRouter("/:id", &controllers.ProveedorJuridicoController{}, "patch:Patch"),
 		),
 
 		beego.NSNamespace("/proveedor",
@@ -62,6 +63,7 @@ func init() {
 			beego.NSInclude(
 				&controllers.ProveedorNaturalController{},
 			),
+			beego.NSRouter("/:id", &controllers.ProveedorNaturalController{}, "patch:Patch"),
 		),
 
 		beego.NSNamespace("/perfil_proveedor",

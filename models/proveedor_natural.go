@@ -170,3 +170,70 @@ func DeleteProveedorNatural(id int) (err error) {
 	}
 	return
 }
+
+// UpdateProveedorNaturalFields updates only the specified columns.
+func UpdateProveedorNaturalFields(m *ProveedorNatural, columns []string) error {
+	if m == nil || m.Id <= 0 {
+		return errors.New("invalid proveedor natural ID")
+	}
+
+	if len(columns) == 0 {
+		return errors.New("no columns specified for update")
+	}
+
+	allowedColumns := map[string]bool{
+		"pais_nacimiento_id":                   true,
+		"cargo":                                true,
+		"medicina_prepagada":                   true,
+		"valor_uvt_prepagada":                  true,
+		"interes_vivienda_afc":                 true,
+		"dependiente_hijo_mejor_edad":          true,
+		"dependiente_hijo_menos23_estudiando":  true,
+		"dependiente_hijo_mas23_discapacitado": true,
+		"dependiente_conyuge":                  true,
+		"dependiente_padre_o_hermano":          true,
+		"pensionado":                           true,
+		"valor_afc":                            true,
+		"responsable_iva":                      true,
+		"reside_colombia":                      true,
+		"pension_voluntaria":                   true,
+		"valor_pension_voluntaria":             true,
+		"experiencia_laboral":                  true,
+		"experiencia_profesional":              true,
+		"activo":                               true,
+		"fecha_modificacion":                   true,
+		"usuario_modificacion_id":              true,
+	}
+
+	seenColumns := make(map[string]bool)
+
+	for _, column := range columns {
+		if !allowedColumns[column] {
+			return fmt.Errorf("column not allowed for update: %s", column)
+		}
+
+		if seenColumns[column] {
+			return fmt.Errorf("duplicate column in update: %s", column)
+		}
+
+		seenColumns[column] = true
+	}
+
+	o := orm.NewOrm()
+
+	existing := ProveedorNatural{Id: m.Id}
+	if err := o.Read(&existing); err != nil {
+		return err
+	}
+
+	num, err := o.Update(m, columns...)
+	if err != nil {
+		return err
+	}
+
+	if num == 0 {
+		return errors.New("no proveedor natural record was updated")
+	}
+
+	return nil
+}
