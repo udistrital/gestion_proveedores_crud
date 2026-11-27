@@ -27,6 +27,21 @@ func (c *ProveedorJuridicoController) URLMapping() {
 	c.Mapping("Delete", c.Delete)
 }
 
+// obligatoriosProveedorJuridico son los campos de columnas NOT NULL que no son llave foránea: en POST y PUT
+// no pueden faltar, ser null ni, si son texto, estar vacíos.
+var obligatoriosProveedorJuridico = []string{
+	"ProcedenciaEmpresaId",
+	"TipoConformacionId",
+	"ExclusividadProducto",
+	"RegimenContributivo",
+	"Pyme",
+	"RegistroMercantil",
+	"SujetoRetencion",
+	"AgenteRetenedor",
+	"ResponsableIca",
+	"ResponsableIva",
+}
+
 // Post ...
 // @Title Post
 // @Description create ProveedorJuridico
@@ -37,6 +52,11 @@ func (c *ProveedorJuridicoController) URLMapping() {
 func (c *ProveedorJuridicoController) Post() {
 	var v models.ProveedorJuridico
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err == nil {
+		// Columnas NOT NULL que no son llave foránea: no pueden faltar, ser null ni estar vacías
+		if err := validarObligatorios(c.Ctx.Input.RequestBody, obligatoriosProveedorJuridico...); err != nil {
+			c.Data["message"] = "Error service POST: " + err.Error()
+			c.Abort("400")
+		}
 		// El Id no es autoincremental: debe ser el Id del proveedor (relación 1:1)
 		if v.Id <= 0 {
 			c.Data["message"] = "Error service POST: Id is required and must be the Id of an existing proveedor"
@@ -181,6 +201,11 @@ func (c *ProveedorJuridicoController) Put() {
 	}
 	v := models.ProveedorJuridico{Id: id}
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err == nil {
+		// Columnas NOT NULL que no son llave foránea: no pueden faltar, ser null ni estar vacías
+		if err := validarObligatorios(c.Ctx.Input.RequestBody, obligatoriosProveedorJuridico...); err != nil {
+			c.Data["message"] = "Error service Put: " + err.Error()
+			c.Abort("400")
+		}
 		if v.Id != id {
 			c.Data["message"] = "Error service Put: The id cannot be modified"
 			c.Abort("400")

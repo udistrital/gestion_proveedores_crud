@@ -27,6 +27,12 @@ func (c *PerfilProveedorController) URLMapping() {
 	c.Mapping("Delete", c.Delete)
 }
 
+// obligatoriosPerfilProveedor son los campos de columnas NOT NULL que no son llave foránea: en POST y PUT
+// no pueden faltar, ser null ni, si son texto, estar vacíos.
+var obligatoriosPerfilProveedor = []string{
+	"PerfilId",
+}
+
 // Post ...
 // @Title Post
 // @Description create PerfilProveedor
@@ -37,6 +43,11 @@ func (c *PerfilProveedorController) URLMapping() {
 func (c *PerfilProveedorController) Post() {
 	var v models.PerfilProveedor
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err == nil {
+		// Columnas NOT NULL que no son llave foránea: no pueden faltar, ser null ni estar vacías
+		if err := validarObligatorios(c.Ctx.Input.RequestBody, obligatoriosPerfilProveedor...); err != nil {
+			c.Data["message"] = "Error service POST: " + err.Error()
+			c.Abort("400")
+		}
 		// El Id lo asigna la base de datos (serial): se ignora el enviado por el cliente
 		v.Id = 0
 		v.Activo = true
@@ -178,6 +189,11 @@ func (c *PerfilProveedorController) Put() {
 	}
 	v := models.PerfilProveedor{Id: id}
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err == nil {
+		// Columnas NOT NULL que no son llave foránea: no pueden faltar, ser null ni estar vacías
+		if err := validarObligatorios(c.Ctx.Input.RequestBody, obligatoriosPerfilProveedor...); err != nil {
+			c.Data["message"] = "Error service Put: " + err.Error()
+			c.Abort("400")
+		}
 		if v.Id != id {
 			c.Data["message"] = "Error service Put: The id cannot be modified"
 			c.Abort("400")
