@@ -12,9 +12,9 @@ import (
 
 type EstadoProveedor struct {
 	Id                    int        `orm:"column(id);pk;auto"`
-	EstadoId              int        `orm:"column(estado_id);null"`
+	EstadoId              *int       `orm:"column(estado_id);null"`
 	ProveedorId           *Proveedor `orm:"column(proveedor_id);rel(fk)"`
-	Observacion           string     `orm:"column(observacion);null"`
+	Observacion           *string    `orm:"column(observacion);null"`
 	Activo                bool       `orm:"column(activo)"`
 	FechaCreacion         time.Time  `orm:"column(fecha_creacion);type(timestamp without time zone)"`
 	FechaModificacion     time.Time  `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`

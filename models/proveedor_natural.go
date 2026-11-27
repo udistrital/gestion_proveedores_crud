@@ -13,23 +13,23 @@ import (
 type ProveedorNatural struct {
 	Id                                int       `orm:"column(id);pk;auto"`
 	PaisNacimientoId                  int       `orm:"column(pais_nacimiento_id)"`
-	Cargo                             string    `orm:"column(cargo);null"`
-	MedicinaPrepagada                 bool      `orm:"column(medicina_prepagada);null"`
-	ValorUvtPrepagada                 float64   `orm:"column(valor_uvt_prepagada);null"`
-	InteresViviendaAfc                float64   `orm:"column(interes_vivienda_afc);null"`
-	DependienteHijoMejorEdad          bool      `orm:"column(dependiente_hijo_mejor_edad);null"`
-	DependienteHijoMenos23Estudiando  bool      `orm:"column(dependiente_hijo_menos23_estudiando);null"`
-	DependienteHijoMas23Discapacitado bool      `orm:"column(dependiente_hijo_mas23_discapacitado);null"`
-	DependienteConyuge                bool      `orm:"column(dependiente_conyuge);null"`
-	DependientePadreOHermano          bool      `orm:"column(dependiente_padre_o_hermano);null"`
-	Pensionado                        bool      `orm:"column(pensionado);null"`
-	ValorAfc                          float64   `orm:"column(valor_afc);null"`
-	ResponsableIva                    bool      `orm:"column(responsable_iva);null"`
-	ResideColombia                    bool      `orm:"column(reside_colombia);null"`
-	PensionVoluntaria                 bool      `orm:"column(pension_voluntaria);null"`
-	ValorPensionVoluntaria            float64   `orm:"column(valor_pension_voluntaria);null"`
-	ExperienciaLaboral                int       `orm:"column(experiencia_laboral);null"`
-	ExperienciaProfesional            int       `orm:"column(experiencia_profesional);null"`
+	Cargo                             *string   `orm:"column(cargo);null"`
+	MedicinaPrepagada                 *bool     `orm:"column(medicina_prepagada);null"`
+	ValorUvtPrepagada                 *float64  `orm:"column(valor_uvt_prepagada);null"`
+	InteresViviendaAfc                *float64  `orm:"column(interes_vivienda_afc);null"`
+	DependienteHijoMejorEdad          *bool     `orm:"column(dependiente_hijo_mejor_edad);null"`
+	DependienteHijoMenos23Estudiando  *bool     `orm:"column(dependiente_hijo_menos23_estudiando);null"`
+	DependienteHijoMas23Discapacitado *bool     `orm:"column(dependiente_hijo_mas23_discapacitado);null"`
+	DependienteConyuge                *bool     `orm:"column(dependiente_conyuge);null"`
+	DependientePadreOHermano          *bool     `orm:"column(dependiente_padre_o_hermano);null"`
+	Pensionado                        *bool     `orm:"column(pensionado);null"`
+	ValorAfc                          *float64  `orm:"column(valor_afc);null"`
+	ResponsableIva                    *bool     `orm:"column(responsable_iva);null"`
+	ResideColombia                    *bool     `orm:"column(reside_colombia);null"`
+	PensionVoluntaria                 *bool     `orm:"column(pension_voluntaria);null"`
+	ValorPensionVoluntaria            *float64  `orm:"column(valor_pension_voluntaria);null"`
+	ExperienciaLaboral                *int      `orm:"column(experiencia_laboral);null"`
+	ExperienciaProfesional            *int      `orm:"column(experiencia_profesional);null"`
 	Activo                            bool      `orm:"column(activo)"`
 	FechaCreacion                     time.Time `orm:"column(fecha_creacion);type(timestamp without time zone)"`
 	FechaModificacion                 time.Time `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`

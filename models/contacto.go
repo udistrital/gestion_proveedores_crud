@@ -12,12 +12,12 @@ import (
 
 type Contacto struct {
 	Id                    int        `orm:"column(id);pk;auto"`
-	NombreContacto        string     `orm:"column(nombre_contacto);null"`
+	NombreContacto        *string    `orm:"column(nombre_contacto);null"`
 	ValorEspecifico       string     `orm:"column(valor_especifico)"`
 	ProveedorId           *Proveedor `orm:"column(proveedor_id);rel(fk)"`
 	TipoCanalContactoId   int        `orm:"column(tipo_canal_contacto_id)"`
 	Proposito             string     `orm:"column(proposito)"`
-	Extension             string     `orm:"column(extension);null"`
+	Extension             *string    `orm:"column(extension);null"`
 	Activo                bool       `orm:"column(activo)"`
 	FechaCreacion         time.Time  `orm:"column(fecha_creacion);type(timestamp without time zone)"`
 	FechaModificacion     time.Time  `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`

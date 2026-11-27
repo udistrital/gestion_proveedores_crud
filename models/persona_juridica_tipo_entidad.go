@@ -12,7 +12,7 @@ import (
 
 type PersonaJuridicaTipoEntidad struct {
 	Id                    int                `orm:"column(id);pk;auto"`
-	NombrePerfilEntidad   string             `orm:"column(nombre_perfil_entidad);null"`
+	NombrePerfilEntidad   *string            `orm:"column(nombre_perfil_entidad);null"`
 	TipoEntidadId         int                `orm:"column(tipo_entidad_id)"`
 	PersonaJuridicaId     *ProveedorJuridico `orm:"column(persona_juridica_id);rel(fk)"`
 	Activo                bool               `orm:"column(activo)"`

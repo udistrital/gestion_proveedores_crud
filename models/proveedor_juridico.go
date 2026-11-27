@@ -13,9 +13,9 @@ import (
 type ProveedorJuridico struct {
 	Id                    int       `orm:"column(id);pk;auto"`
 	ProcedenciaEmpresaId  int       `orm:"column(procedencia_empresa_id)"`
-	CiudadOrigenId        int       `orm:"column(ciudad_origen_id);null"`
-	PaisOrigenId          int       `orm:"column(pais_origen_id);null"`
-	CodigoPostal          string    `orm:"column(codigo_postal);null"`
+	CiudadOrigenId        *int      `orm:"column(ciudad_origen_id);null"`
+	PaisOrigenId          *int      `orm:"column(pais_origen_id);null"`
+	CodigoPostal          *string   `orm:"column(codigo_postal);null"`
 	TipoConformacionId    int       `orm:"column(tipo_conformacion_id)"`
 	ExclusividadProducto  bool      `orm:"column(exclusividad_producto)"`
 	RegimenContributivo   int       `orm:"column(regimen_contributivo)"`
