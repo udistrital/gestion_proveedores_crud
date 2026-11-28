@@ -1,3 +1,6 @@
+// Código generado por scripts/generar_pruebas. NO EDITAR.
+// Para regenerar: go run ./scripts/generar_pruebas
+
 package helpers
 
 import (
@@ -18,6 +21,7 @@ type Respuesta struct {
 	Status  string
 	Message string
 	Data    interface{}
+	Total   interface{} // solo en GetAll
 }
 
 // Peticion envía una petición HTTP al enrutador de beego (sin levantar el
@@ -148,4 +152,15 @@ func VerificarIgual(t *testing.T, descripcion string, obtenido, esperado interfa
 	if !reflect.DeepEqual(obtenido, esperado) {
 		t.Errorf("%s\n  esperado: %v\n  obtenido: %v", descripcion, esperado, obtenido)
 	}
+}
+
+// TotalLista retorna el campo Total de una respuesta de GetAll. Falla si no
+// existe o no es numérico.
+func (r *Respuesta) TotalLista(t *testing.T) int {
+	t.Helper()
+	total, ok := r.Total.(float64)
+	if !ok {
+		t.Fatal("Se esperaba el campo Total numérico en la respuesta de GetAll y se obtuvo", r.Total)
+	}
+	return int(total)
 }
