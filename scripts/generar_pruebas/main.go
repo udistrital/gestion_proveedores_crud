@@ -54,11 +54,15 @@ const (
 // Campos administrados por el servicio: no se incluyen en los datos de ejemplo.
 var camposServicio = map[string]bool{"Id": true, "Activo": true, "FechaCreacion": true, "FechaModificacion": true}
 
+// reAutoIncrementoSQL reconoce las expresiones de secuencia e identity de PostgreSQL.
+var reAutoIncrementoSQL = regexp.MustCompile(`(?i)\bnextval\s*\(|\bgenerated\s+(?:always|by\s+default)\s+as\s+identity\b`)
+
 // columnaSQL describe una columna de database/agora_proveedores.sql.
 type columnaSQL struct {
-	Tipo     string
-	NotNull  bool
-	Longitud int
+	Tipo            string
+	NotNull         bool
+	Longitud        int
+	AutoIncremental bool // indica si PostgreSQL genera el valor automáticamente
 }
 
 // tablaSQL describe una tabla de database/agora_proveedores.sql.
@@ -89,6 +93,7 @@ type Entidad struct {
 	Archivo       string // nombre del archivo del controlador sin .go
 	Campos        []Campo
 	IdCompartido  string // modelo cuyo Id comparte (relación 1:1), si aplica
+	IdRequerido   bool   // el Id se envía en el cuerpo porque no se autogenera o es una FK
 	CampoPut      Campo  // campo que se modifica en la prueba de PUT
 	ValorPut      string // literal Go del nuevo valor
 	Relaciones    []Campo
@@ -150,7 +155,8 @@ func leerSQL(ruta string) (map[string]*tablaSQL, error) {
 			if c := reColumna.FindStringSubmatch(linea); c != nil {
 				longitud, _ := strconv.Atoi(c[3])
 				t.Columnas[c[1]] = columnaSQL{Tipo: c[2], Longitud: longitud,
-					NotNull: strings.Contains(c[4], "NOT NULL") || strings.Contains(c[4], "PRIMARY KEY")}
+					NotNull:         strings.Contains(c[4], "NOT NULL") || strings.Contains(c[4], "PRIMARY KEY"),
+					AutoIncremental: esAutoincremental(c[2], c[4])}
 			}
 		}
 		tablas[m[1]] = t
@@ -162,6 +168,12 @@ func leerSQL(ruta string) (map[string]*tablaSQL, error) {
 		}
 	}
 	return tablas, nil
+}
+
+// esAutoincremental informa si tipo y atributos describen una columna cuyo valor PostgreSQL
+// genera automáticamente mediante serial, nextval o identity.
+func esAutoincremental(tipo, atributos string) bool {
+	return strings.HasSuffix(strings.ToLower(tipo), "serial") || reAutoIncrementoSQL.MatchString(atributos)
 }
 
 // leerRutas asocia cada controlador (por nombre de modelo) con su ruta.
@@ -265,8 +277,14 @@ func completar(e *Entidad, t *tablaSQL, porTabla map[string]*Entidad) {
 		advertir("la tabla %s del modelo %s no está en %s", e.Tabla, e.Nombre, archivoSQL)
 		t = &tablaSQL{Columnas: map[string]columnaSQL{}, FKs: map[string]string{}}
 	}
-	if padre, ok := t.FKs["id"]; ok && porTabla[padre] != nil {
-		e.IdCompartido = porTabla[padre].Nombre
+	if id, existe := t.Columnas["id"]; existe {
+		e.IdRequerido = !id.AutoIncremental
+	}
+	if padre, ok := t.FKs["id"]; ok {
+		e.IdRequerido = true
+		if modeloPadre := porTabla[padre]; modeloPadre != nil {
+			e.IdCompartido = modeloPadre.Nombre
+		}
 	}
 	for i := range e.Campos {
 		c := &e.Campos[i]

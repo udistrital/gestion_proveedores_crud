@@ -40,8 +40,8 @@ Si un modelo no tiene controlador ni ruta, se omite.
 
 - **Campo opcional (escalar puntero).** Un campo cuyo tipo en el modelo es puntero (`*string`, `*int`, `*float64`...) y **no** es llave foránea. Representa una columna que admite `NULL`. El generador produce pruebas específicas de opcionalidad para cada uno de estos campos. Los produce el migrador `scripts/migrar_opcionales`.
 - **Llave foránea (`rel(fk)`).** Campo que referencia a otro modelo. Es obligatoria cuando no tiene `null`, opcional cuando sí.
-- **Campos de servicio.** `Id`, `Activo`, `FechaCreacion`, `FechaModificacion`. Los administra el servicio y no se incluyen en los datos de ejemplo.
-- **Relación 1:1.** Cuando la columna `id` de la tabla es a su vez llave foránea a otra tabla, el `Id` no es autoincremental sino el `Id` del padre.
+- **Id autogenerado.** El generador reconoce `serial`, `nextval(...)` e `IDENTITY` en el SQL; esos Id se omiten de los cuerpos de POST unitarios.
+- **Id explícito.** Si el SQL no autogenera `id`, o si `id` es llave foránea a otra tabla, las pruebas unitarias incluyen un Id de ejemplo. En integración, la relación de clave compartida se crea primero y se reutiliza el Id del padre.
 - **Valores de ejemplo.** Según el tipo: UUID fijo para `type(uuid)`, `{"prueba": true}` para columnas `json`/`jsonb`, `"Prueba"` (recortado a la longitud de la columna) para texto, `1` para `int`, `int16(2026)`, una fecha fija para `time.Time`, `models.NuevaFecha(2026, time.January, 15)` para `models.Fecha` (columnas `date`), `1.5` para `float64`, `true` para `bool`. Las llaves foráneas usan un registro recién creado (en integración) o `{Id: 1}` (en unitarias).
 
 ## Capas de prueba
@@ -50,7 +50,7 @@ El generador emite tres capas, cada una en su carpeta, más una capa de helpers 
 
 | Capa | Carpeta | Base de datos | Qué prueba |
 | -- | -- | -- | -- |
-| Integración | `tests/integracion` | PostgreSQL real (variables `COTIZACIONES_CRUD_PG*`) | El ciclo CRUD completo de cada controlador contra una base de datos real, incluido el ordenamiento de `GetAll`. |
+| Integración | `tests/integracion` | PostgreSQL real (variables `GESTION_PERSONAS_CRUD_PG*`) | El ciclo CRUD completo de cada controlador contra una base de datos real, incluido el ordenamiento de `GetAll`. |
 | Unitaria de controlador | `tests/unitarias/controladores` | Falsa (en memoria) | El POST/GET/PUT con campos opcionales, el ordenamiento del `GetAll`, el rechazo de un Id de ruta no numérico y de los campos obligatorios ausentes de cada controlador, sin servidor de base de datos. |
 | Unitaria de modelo | `tests/unitarias/modelos` | Falsa (en memoria) | El SQL que `models.Add`/`Update`/`Get` envía y lee para cada campo opcional, y el SQL y los errores del ordenamiento de `GetAll<E>`. |
 | Helpers | `tests/helpers` | — | Utilidades compartidas por todas las capas. |
@@ -74,7 +74,7 @@ Conexión a la base de datos real y utilidades de lectura directa.
 | Helper | Qué hace |
 | -- | -- |
 | `IdInexistente` | Constante de un Id que no existe en ninguna tabla (`999999999`). |
-| `IniciarBaseDatos()` | Registra la base PostgreSQL de las variables `COTIZACIONES_CRUD_PG*`. Si faltan, no conecta y las pruebas se omiten. |
+| `IniciarBaseDatos()` | Registra la base PostgreSQL de las variables `GESTION_PERSONAS_CRUD_PG*`. Si faltan, no conecta y las pruebas se omiten. |
 | `BaseDisponible()` | Indica si hay base de datos configurada. |
 | `RequerirBaseDatos(t)` | Omite (`t.Skip`) la prueba si no hay base de datos. |
 | `EliminarAlFinal(t, tabla, id)` | Programa el `DELETE` físico del registro al terminar la prueba (orden inverso a la creación). |

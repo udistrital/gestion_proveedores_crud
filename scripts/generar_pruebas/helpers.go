@@ -107,13 +107,13 @@ const IdInexistente = 999999999
 // Variables de entorno con la conexión a la base de datos (las mismas de
 // environment.env), según el lineamiento de paso de parámetros de la OAS.
 const (
-	envUsuario    = "COTIZACIONES_CRUD_PGUSER"
-	envClave      = "COTIZACIONES_CRUD_PGPASS"
-	envServidor   = "COTIZACIONES_CRUD_PGHOST"
-	envPuerto     = "COTIZACIONES_CRUD_PGPORT"
-	envBaseDatos  = "COTIZACIONES_CRUD_PGDB"
-	envEsquema    = "COTIZACIONES_CRUD_PGSCHEMA"
-	motivoOmision = "Base de datos no configurada: cargue las variables COTIZACIONES_CRUD_PG* (environment.env) para ejecutar esta prueba"
+	envUsuario    = "GESTION_PERSONAS_CRUD_PGUSER"
+	envClave      = "GESTION_PERSONAS_CRUD_PGPASS"
+	envServidor   = "GESTION_PERSONAS_CRUD_PGHOST"
+	envPuerto     = "GESTION_PERSONAS_CRUD_PGPORT"
+	envBaseDatos  = "GESTION_PERSONAS_CRUD_PGDB"
+	envEsquema    = "GESTION_PERSONAS_CRUD_PGSCHEMA"
+	motivoOmision = "Base de datos no configurada: cargue las variables GESTION_PERSONAS_CRUD_PG* (environment.env) para ejecutar esta prueba"
 )
 
 var baseDisponible bool
@@ -896,6 +896,7 @@ const nombreFalso = "gestion_personas_falso"
 
 var (
 	ultima          Sentencia
+	ultimaDML       Sentencia // última escritura INSERT o UPDATE, incluso con consultas auxiliares posteriores
 	filasSiguientes []map[string]interface{}
 	falsoRegistrado bool
 )
@@ -913,10 +914,11 @@ func DefinirFilas(filas ...map[string]interface{}) {
 	filasSiguientes = append([]map[string]interface{}{}, filas...)
 }
 
-// LimpiarSentencia borra la última sentencia SQL registrada, para que una prueba pueda
-// comprobar que una petición no ejecutó ninguna consulta.
+// LimpiarSentencia borra la última consulta y la última escritura registradas para que una
+// prueba pueda comprobar que una petición no ejecutó SQL ni reutilizar estado anterior.
 func LimpiarSentencia() {
 	ultima = Sentencia{}
+	ultimaDML = Sentencia{}
 }
 
 // Error simulado: la siguiente sentencia que empiece por prefijoError devuelve errSimulado.
@@ -976,6 +978,11 @@ func UltimaSentencia() Sentencia {
 	return ultima
 }
 
+// UltimaSentenciaDML retorna la última sentencia INSERT o UPDATE registrada por el controlador falso.
+func UltimaSentenciaDML() Sentencia {
+	return ultimaDML
+}
+
 // ValorColumna retorna el valor que la sentencia envía para la columna indicada, en un
 // INSERT o en un UPDATE. El segundo valor es false si la sentencia no la incluye.
 func ValorColumna(s Sentencia, columna string) (driver.Value, bool) {
@@ -1018,11 +1025,12 @@ func Desreferenciar[T any](p *T) interface{} {
 	return *p
 }
 
-// VerificarColumnaEnviada comprueba el valor que la última sentencia (INSERT o UPDATE)
-// envía para la columna. Un esperado nil exige NULL.
+// VerificarColumnaEnviada comprueba el valor que la última escritura (INSERT o UPDATE)
+// envía para la columna, aunque el ORM ejecute después una consulta auxiliar. Un esperado
+// nil exige NULL.
 func VerificarColumnaEnviada(t *testing.T, columna string, esperado interface{}) {
 	t.Helper()
-	s := UltimaSentencia()
+	s := UltimaSentenciaDML()
 	valor, ok := ValorColumna(s, columna)
 	if !ok {
 		t.Fatalf("La sentencia no incluye la columna %s: %s", columna, s.SQL)
@@ -1176,12 +1184,18 @@ func (falsoConexion) QueryContext(_ context.Context, q string, a []driver.NamedV
 	return &falsoFilas{nombres: nombres, filas: filasDefinidas()}, nil
 }
 
+// registrar guarda la última consulta recibida y conserva por separado la escritura más reciente.
 func registrar(q string, a []driver.NamedValue) {
 	args := make([]driver.Value, len(a))
 	for i, v := range a {
 		args[i] = v.Value
 	}
-	ultima = Sentencia{SQL: q, Args: args}
+	sentencia := Sentencia{SQL: q, Args: args}
+	ultima = sentencia
+	qMayuscula := strings.ToUpper(strings.TrimSpace(q))
+	if strings.HasPrefix(qMayuscula, "INSERT ") || strings.HasPrefix(qMayuscula, "UPDATE ") {
+		ultimaDML = sentencia
+	}
 }
 
 type falsoResultado struct{}

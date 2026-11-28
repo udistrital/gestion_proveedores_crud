@@ -13,7 +13,7 @@ const (
 
 // pruebasMain indica qué configuración necesita el TestMain de cada carpeta.
 type pruebasMain struct {
-	Integracion   bool // conecta la base de datos PostgreSQL de las variables COTIZACIONES_CRUD_PG*
+	Integracion   bool // conecta la base de datos PostgreSQL de las variables GESTION_PERSONAS_CRUD_PG*
 	Controladores bool // configura beego y registra las rutas (requiere el router)
 }
 
@@ -93,7 +93,7 @@ func TestMain(m *testing.M) {
 		log.Fatal("No se pudo conectar a la base de datos de pruebas: ", err)
 	}
 	if !helpers.BaseDisponible() {
-		log.Println("AVISO: variables COTIZACIONES_CRUD_PG* no definidas; las pruebas de integración se omiten")
+		log.Println("AVISO: variables GESTION_PERSONAS_CRUD_PG* no definidas; las pruebas de integración se omiten")
 	}
 {{- else}}
 	if err := helpers.ConectarFalso(); err != nil {
@@ -122,6 +122,9 @@ const ruta{{.Nombre}} = "{{.Ruta}}"
 // ejemplo{{.Nombre}} retorna la entidad con todos sus campos de ejemplo.
 func ejemplo{{.Nombre}}() *models.{{.Nombre}} {
 	return &models.{{.Nombre}}{
+	{{- if .IdRequerido}}
+		Id: 1, // El esquema requiere enviar el Id explícitamente.
+	{{- end}}
 	{{- range .Campos}}{{if .Externo}}
 		{{.Nombre}}: {{.Externo}},
 	{{- end}}{{end}}
@@ -449,6 +452,9 @@ const rutaValidacion{{.Nombre}} = "{{.Ruta}}"
 func cuerpoValidacion{{.Nombre}}(t *testing.T) map[string]interface{} {
 	t.Helper()
 	return helpers.AMapa(t, &models.{{.Nombre}}{
+	{{- if .IdRequerido}}
+		Id: 1, // El esquema requiere enviar el Id explícitamente.
+	{{- end}}
 	{{- range .Campos}}{{if .Externo}}
 		{{.Nombre}}: {{.Externo}},
 	{{- end}}{{end}}
