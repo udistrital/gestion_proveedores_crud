@@ -2119,6 +2119,10 @@
                 "ProveedorId": {
                     "$ref": "#/definitions/models.Proveedor"
                 },
+                "UsuarioCreacionId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
                 "UsuarioModificacionId": {
                     "type": "integer",
                     "format": "int64"
@@ -2157,6 +2161,10 @@
                     "$ref": "#/definitions/models.Proveedor"
                 },
                 "TipoCanalContactoId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "UsuarioCreacionId": {
                     "type": "integer",
                     "format": "int64"
                 },
@@ -2209,6 +2217,10 @@
                     "type": "integer",
                     "format": "int64"
                 },
+                "UsuarioCreacionId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
                 "UsuarioModificacionId": {
                     "type": "integer",
                     "format": "int64"
@@ -2241,6 +2253,10 @@
                     "$ref": "#/definitions/models.Proveedor"
                 },
                 "TipoDocumentoId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "UsuarioCreacionId": {
                     "type": "integer",
                     "format": "int64"
                 },
@@ -2279,6 +2295,10 @@
                 "ProveedorId": {
                     "$ref": "#/definitions/models.Proveedor"
                 },
+                "UsuarioCreacionId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
                 "UsuarioModificacionId": {
                     "type": "integer",
                     "format": "int64"
@@ -2310,6 +2330,10 @@
                 },
                 "ProveedorId": {
                     "$ref": "#/definitions/models.Proveedor"
+                },
+                "UsuarioCreacionId": {
+                    "type": "integer",
+                    "format": "int64"
                 },
                 "UsuarioModificacionId": {
                     "type": "integer",
@@ -2343,6 +2367,10 @@
                     "$ref": "#/definitions/models.ProveedorJuridico"
                 },
                 "TipoEntidadId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "UsuarioCreacionId": {
                     "type": "integer",
                     "format": "int64"
                 },
@@ -2382,6 +2410,10 @@
                     "format": "int64"
                 },
                 "TipoProveedor": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "UsuarioCreacionId": {
                     "type": "integer",
                     "format": "int64"
                 },
@@ -2451,6 +2483,10 @@
                     "type": "boolean"
                 },
                 "TipoConformacionId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "UsuarioCreacionId": {
                     "type": "integer",
                     "format": "int64"
                 },
@@ -2528,6 +2564,10 @@
                 "ResponsableIva": {
                     "type": "boolean"
                 },
+                "UsuarioCreacionId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
                 "UsuarioModificacionId": {
                     "type": "integer",
                     "format": "int64"
@@ -2572,6 +2612,10 @@
                     "type": "integer",
                     "format": "int64"
                 },
+                "UsuarioCreacionId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
                 "UsuarioModificacionId": {
                     "type": "integer",
                     "format": "int64"
@@ -2610,6 +2654,10 @@
                 },
                 "TituloObtenido": {
                     "type": "string"
+                },
+                "UsuarioCreacionId": {
+                    "type": "integer",
+                    "format": "int64"
                 },
                 "UsuarioModificacionId": {
                     "type": "integer",
