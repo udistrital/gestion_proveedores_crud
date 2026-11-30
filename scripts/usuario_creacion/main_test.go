@@ -50,8 +50,7 @@ func leerArchivo(t *testing.T, ruta string) []byte {
 }
 
 // TestUsuarioCreacionReproduceNotificacion: aplicado al código original de notificacion,
-// el script agrega el campo UsuarioCreacionId al modelo, el rechazo 400 en el Post y la
-// conservación del valor en el Put. Es el oráculo.
+// el script agrega UsuarioCreacionId nullable al modelo y permite actualizarlo en el Put.
 func TestUsuarioCreacionReproduceNotificacion(t *testing.T) {
 	raiz := t.TempDir()
 	copiarArbol(t, filepath.Join(dirFixtures, "antes"), raiz)

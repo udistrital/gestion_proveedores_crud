@@ -1,6 +1,5 @@
-// Command usuario_creacion implementa el manejo de usuario_creacion_id en las entidades cuya
-// tabla tiene esa columna: agrega el campo UsuarioCreacionId al modelo, lo exige en el POST
-// (400 si no viene) y lo conserva en el PUT (no se puede modificar).
+// Command usuario_creacion implementa el manejo nullable y actualizable de usuario_creacion_id
+// en las entidades cuya tabla tiene esa columna.
 //
 // Uso:
 //
@@ -29,7 +28,7 @@ const archivoSQL = "database/agora_proveedores.sql"
 const columnaUsuario = "usuario_creacion_id"
 
 // campoModelo es la línea de campo que se inserta en el struct del modelo.
-const campoModelo = "UsuarioCreacionId int `orm:\"column(usuario_creacion_id);null\"`"
+const campoModelo = "UsuarioCreacionId *int `orm:\"column(usuario_creacion_id);null\"`"
 
 // usuarioCreacionRaiz aplica la corrección a modelos y controladores bajo raiz.
 func usuarioCreacionRaiz(raiz string, advertir func(string, ...interface{})) error {
@@ -108,14 +107,25 @@ func corregirModelos(dir string, tablasConColumna map[string]bool, advertir func
 		if !tablasConColumna[tabla] {
 			continue
 		}
-		if bytes.Contains(origen, []byte("UsuarioCreacionId")) {
-			continue // ya tiene el campo
-		}
-		if offsetTrasFechaCreacion < 0 {
+		if !bytes.Contains(origen, []byte("UsuarioCreacionId")) && offsetTrasFechaCreacion < 0 {
 			advertir("%s: no se encontró el campo FechaCreacion; se omite el modelo", nombre)
 			continue
 		}
-		resultado := insertar(origen, offsetTrasFechaCreacion, "\n\t"+campoModelo)
+		resultado := origen
+		if !bytes.Contains(origen, []byte("UsuarioCreacionId")) {
+			resultado = insertar(resultado, offsetTrasFechaCreacion, "\n\t"+campoModelo)
+		} else {
+			reCampo := regexp.MustCompile(`(?m)(\bUsuarioCreacionId[ \t]+)\*?int([ \t]+` + "`orm:\"column(usuario_creacion_id);null\"`" + `)`)
+			resultado = reCampo.ReplaceAll(resultado, []byte(`${1}*int${2}`))
+		}
+		var actualizacionEncontrada bool
+		resultado, actualizacionEncontrada = agregarColumnaActualizable(resultado, entidad)
+		if !actualizacionEncontrada {
+			advertir("%s: no se encontró UsuarioModificacionId en Update%sById; se omite el modelo", nombre, entidad)
+		}
+		if bytes.Equal(resultado, origen) {
+			continue
+		}
 		formateado, err := format.Source(resultado)
 		if err != nil {
 			return nil, fmt.Errorf("%s: no se pudo formatear: %w", ruta, err)
@@ -125,6 +135,30 @@ func corregirModelos(dir string, tablasConColumna map[string]bool, advertir func
 		}
 	}
 	return entidadTabla, nil
+}
+
+// agregarColumnaActualizable añade UsuarioCreacionId a la lista predeterminada de Update<Entidad>ById.
+func agregarColumnaActualizable(origen []byte, entidad string) ([]byte, bool) {
+	inicio := bytes.Index(origen, []byte("func Update"+entidad+"ById"))
+	if inicio < 0 {
+		return origen, false
+	}
+	finRelativo := bytes.Index(origen[inicio:], []byte("\n}"))
+	if finRelativo < 0 {
+		return origen, false
+	}
+	fin := inicio + finRelativo
+	funcion := origen[inicio:fin]
+	if bytes.Contains(funcion, []byte(`"UsuarioCreacionId"`)) {
+		return origen, true
+	}
+	marcador := []byte(`"UsuarioModificacionId"`)
+	indice := bytes.LastIndex(funcion, marcador)
+	if indice < 0 {
+		return origen, false
+	}
+	despues := inicio + indice + len(marcador)
+	return insertar(origen, despues, `, "UsuarioCreacionId"`), true
 }
 
 // inspeccionarModelo retorna el nombre del struct del modelo, su tabla y el offset de byte
@@ -200,8 +234,8 @@ func receptorEs(recv *ast.FieldList, tipo string) bool {
 	return false
 }
 
-// corregirControladores inserta el rechazo 400 en el Post y la conservación en el Put de los
-// controladores cuya entidad tiene la columna.
+// corregirControladores conserva la validación de existencia en el Put para controladores con
+// UsuarioCreacionId, sin restringir su valor en Post ni sobrescribirlo en Put.
 func corregirControladores(dir string, entidadTabla map[string]string, tablasConColumna map[string]bool, advertir func(string, ...interface{})) error {
 	entradas, err := os.ReadDir(dir)
 	if err != nil {
@@ -244,33 +278,22 @@ func corregirControlador(ruta string, entidadTabla map[string]string, tablasConC
 	if !ok || !tablasConColumna[tabla] {
 		return nil // sin columna: no se toca
 	}
-	if bytes.Contains(origen, []byte("v.UsuarioCreacionId = actual.UsuarioCreacionId")) {
+	if bytes.Contains(origen, []byte("_, errActual := models.Get"+entidad+"ById(id)")) {
 		return nil // ya corregido
 	}
 
-	offPost := offsetTrasActivoTrue(archivo, fset)
 	offPut := offsetAntesFechaModificacionPut(archivo, fset)
-	if offPost < 0 {
-		advertir("%s: Post no tiene 'v.Activo = true'; se omite el bloque del Post", filepath.Base(ruta))
-	}
 	if offPut < 0 {
 		advertir("%s: Put no tiene el punto de inserción esperado; se omite el bloque del Put", filepath.Base(ruta))
 	}
 
-	bloquePost := "\n\t\t// usuario_creacion_id es obligatorio en el POST; no lo asigna el servidor\n" +
-		"\t\tif v.UsuarioCreacionId <= 0 {\n" +
-		"\t\t\tc.Data[\"message\"] = \"Error service POST: usuario_creacion_id is required\"\n" +
-		"\t\t\tc.Abort(\"400\")\n" +
-		"\t\t}"
-	bloquePut := "\t\t// usuario_creacion_id no se modifica en PUT: se conserva el valor almacenado\n" +
-		"\t\tactual, errActual := models.Get" + entidad + "ById(id)\n" +
+	bloquePut := "\t\t_, errActual := models.Get" + entidad + "ById(id)\n" +
 		"\t\tif errActual != nil {\n" +
 		"\t\t\tbeeLogger.Log.Error(errActual.Error())\n" +
 		"\t\t\tabortarSiBaseNoDisponible(&c.Controller, \"Put\", errActual)\n" +
 		"\t\t\tc.Data[\"message\"] = \"Error service Put: The request contains an incorrect parameter or no record exists\"\n" +
 		"\t\t\tc.Abort(\"404\")\n" +
-		"\t\t}\n" +
-		"\t\tv.UsuarioCreacionId = actual.UsuarioCreacionId\n"
+		"\t\t}\n"
 
 	// Inserta de atrás hacia adelante.
 	type edicion struct {
@@ -278,9 +301,6 @@ func corregirControlador(ruta string, entidadTabla map[string]string, tablasConC
 		texto  string
 	}
 	var edes []edicion
-	if offPost >= 0 {
-		edes = append(edes, edicion{offPost, bloquePost})
-	}
 	if offPut >= 0 {
 		edes = append(edes, edicion{offPut, bloquePut})
 	}

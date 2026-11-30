@@ -1,47 +1,35 @@
 # usuario_creacion
 
-Implementa el manejo de `usuario_creacion_id` en las entidades cuya tabla tiene esa columna:
-agrega el campo `UsuarioCreacionId` al modelo, lo exige en el `Post` (responde **400** si no
-viene) y lo conserva en el `Put` (no se puede modificar).
+Implementa el manejo nullable y actualizable de `usuario_creacion_id` en las entidades cuya
+tabla tiene esa columna.
 
 ## Qué corrige
 
 Solo en las entidades cuya tabla declara la columna `usuario_creacion_id` en el SQL:
 
-1. **Modelo:** inserta el campo tras `FechaCreacion`:
+1. **Modelo:** inserta el campo nullable tras `FechaCreacion`:
 
    ```go
-   UsuarioCreacionId int `orm:"column(usuario_creacion_id);null"`
+   UsuarioCreacionId *int `orm:"column(usuario_creacion_id);null"`
    ```
 
-   No modifica la lista de columnas de `Update<Entidad>ById`: al no incluir el campo, el PUT
-   no lo sobrescribe.
-2. **Controlador `Post`:** tras `v.Activo = true`, rechaza con 400 si el valor no viene:
+   También incorpora `UsuarioCreacionId` en las columnas actualizables por defecto de
+   `Update<Entidad>ById`.
+2. **Controlador `Post`:** no exige `UsuarioCreacionId`; el modelo nullable permite omitirlo
+   o enviarlo como `null`.
+3. **Controlador `Put`:** antes de asignar `FechaModificacion`, comprueba que el registro exista:
 
    ```go
-   // usuario_creacion_id es obligatorio en el POST; no lo asigna el servidor
-   if v.UsuarioCreacionId <= 0 {
-       c.Data["message"] = "Error service POST: usuario_creacion_id is required"
-       c.Abort("400")
-   }
-   ```
-3. **Controlador `Put`:** antes de asignar `FechaModificacion`, lee el registro actual y
-   conserva su `UsuarioCreacionId`:
-
-   ```go
-   // usuario_creacion_id no se modifica en PUT: se conserva el valor almacenado
-   actual, errActual := models.GetEntidadById(id)
+   _, errActual := models.GetEntidadById(id)
    if errActual != nil {
        beeLogger.Log.Error(errActual.Error())
        abortarSiBaseNoDisponible(&c.Controller, "Put", errActual)
        c.Data["message"] = "Error service Put: The request contains an incorrect parameter or no record exists"
        c.Abort("404")
    }
-   v.UsuarioCreacionId = actual.UsuarioCreacionId
    ```
 
-El bloque del `Put` usa `abortarSiBaseNoDisponible`, así que este script debe aplicarse
-**después** de `errores_persistencia`.
+   El `UsuarioCreacionId` recibido en el body se conserva y se persiste.
 
 ## Uso
 
@@ -52,8 +40,8 @@ go run ./scripts/usuario_creacion -raiz ruta/al/proyecto
 
 ## Comportamiento
 
-- **Idempotente.** Un modelo que ya declara `UsuarioCreacionId` o un controlador que ya
-  conserva el valor se omite; una segunda ejecución no cambia nada.
+- **Idempotente.** El modelo y el controlador solo se modifican si aún no tienen el campo,
+  columna actualizable o verificación de existencia; una segunda ejecución no cambia nada.
 - **Solo donde aplica.** Una entidad cuya tabla no tiene `usuario_creacion_id` no se toca.
 - **Sin nombres propios.** Las entidades y tablas se descubren desde el código y el SQL.
 

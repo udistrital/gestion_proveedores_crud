@@ -17,7 +17,7 @@ type Notificacion struct {
 	EstadoEnvioId            int                     `orm:"column(estado_envio_id)"`
 	Activo                   bool                    `orm:"column(activo)"`
 	FechaCreacion            time.Time               `orm:"column(fecha_creacion);type(timestamp without time zone)"`
-	UsuarioCreacionId        int                     `orm:"column(usuario_creacion_id);null"`
+	UsuarioCreacionId        *int                    `orm:"column(usuario_creacion_id);null"`
 	FechaModificacion        time.Time               `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`
 	UsuarioModificacionId    int                     `orm:"column(usuario_modificacion_id);null"`
 }
@@ -113,7 +113,7 @@ func UpdateNotificacionById(m *Notificacion, columnas ...string) (err error) {
 		var num int64
 		if len(columnas) == 0 {
 			columnas = []string{"MstSolicitudCotizacionId", "ProveedorNotificadoId", "TerceroNotificaId",
-				"EstadoEnvioId", "Activo", "FechaModificacion", "UsuarioModificacionId"}
+				"EstadoEnvioId", "Activo", "FechaModificacion", "UsuarioModificacionId", "UsuarioCreacionId"}
 		}
 		if num, err = o.Update(m, columnas...); err == nil {
 			fmt.Println("Number of records updated in database:", num)
