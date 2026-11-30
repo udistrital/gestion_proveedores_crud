@@ -31,7 +31,7 @@ type ProveedorNatural struct {
 	ExperienciaProfesional            *int      `orm:"column(experiencia_profesional);null"`
 	Activo                            bool      `orm:"column(activo)"`
 	FechaCreacion                     time.Time `orm:"column(fecha_creacion);type(timestamp without time zone)"`
-	UsuarioCreacionId                 int       `orm:"column(usuario_creacion_id);null"`
+	UsuarioCreacionId                 *int      `orm:"column(usuario_creacion_id);null"`
 	FechaModificacion                 time.Time `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`
 	UsuarioModificacionId             int       `orm:"column(usuario_modificacion_id);null"`
 }
@@ -127,7 +127,7 @@ func UpdateProveedorNaturalById(m *ProveedorNatural) (err error) {
 			"DependienteHijoMas23Discapacitado", "DependienteConyuge", "DependientePadreOHermano",
 			"Pensionado", "ValorAfc", "ResponsableIva", "ResideColombia", "PensionVoluntaria",
 			"ValorPensionVoluntaria", "ExperienciaLaboral", "ExperienciaProfesional", "Activo",
-			"FechaModificacion", "UsuarioModificacionId"); err == nil {
+			"FechaModificacion", "UsuarioModificacionId", "UsuarioCreacionId"); err == nil {
 			fmt.Println("Number of records updated in database:", num)
 		}
 	}

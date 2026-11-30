@@ -26,7 +26,7 @@ type ProveedorJuridico struct {
 	ResponsableIva        bool      `orm:"column(responsable_iva)"`
 	Activo                bool      `orm:"column(activo)"`
 	FechaCreacion         time.Time `orm:"column(fecha_creacion);type(timestamp without time zone)"`
-	UsuarioCreacionId     int       `orm:"column(usuario_creacion_id);null"`
+	UsuarioCreacionId     *int      `orm:"column(usuario_creacion_id);null"`
 	FechaModificacion     time.Time `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`
 	UsuarioModificacionId int       `orm:"column(usuario_modificacion_id);null"`
 }
@@ -120,7 +120,7 @@ func UpdateProveedorJuridicoById(m *ProveedorJuridico) (err error) {
 		if num, err = o.Update(m, "ProcedenciaEmpresaId", "CiudadOrigenId", "PaisOrigenId", "CodigoPostal",
 			"TipoConformacionId", "ExclusividadProducto", "RegimenContributivo", "Pyme",
 			"RegistroMercantil", "SujetoRetencion", "AgenteRetenedor", "ResponsableIca", "ResponsableIva",
-			"Activo", "FechaModificacion", "UsuarioModificacionId"); err == nil {
+			"Activo", "FechaModificacion", "UsuarioModificacionId", "UsuarioCreacionId"); err == nil {
 			fmt.Println("Number of records updated in database:", num)
 		}
 	}

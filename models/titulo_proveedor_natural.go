@@ -17,7 +17,7 @@ type TituloProveedorNatural struct {
 	PerfilId                        int        `orm:"column(perfil_id)"`
 	Activo                          bool       `orm:"column(activo)"`
 	FechaCreacion                   time.Time  `orm:"column(fecha_creacion);type(timestamp without time zone)"`
-	UsuarioCreacionId               int        `orm:"column(usuario_creacion_id);null"`
+	UsuarioCreacionId               *int       `orm:"column(usuario_creacion_id);null"`
 	FechaModificacion               time.Time  `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`
 	UsuarioModificacionId           int        `orm:"column(usuario_modificacion_id);null"`
 }
@@ -110,7 +110,7 @@ func UpdateTituloProveedorNaturalById(m *TituloProveedorNatural) (err error) {
 	if err = o.Read(&v); err == nil {
 		var num int64
 		if num, err = o.Update(m, "TituloObtenido", "NucleoBasicoConocimientoSniesId", "ProveedorId", "PerfilId",
-			"Activo", "FechaModificacion", "UsuarioModificacionId"); err == nil {
+			"Activo", "FechaModificacion", "UsuarioModificacionId", "UsuarioCreacionId"); err == nil {
 			fmt.Println("Number of records updated in database:", num)
 		}
 	}
