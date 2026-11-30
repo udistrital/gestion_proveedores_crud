@@ -34,7 +34,7 @@ func cuerpoValidacionProveedorJuridico(t *testing.T) map[string]interface{} {
 		AgenteRetenedor:       true,
 		ResponsableIca:        true,
 		ResponsableIva:        true,
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	})
 }

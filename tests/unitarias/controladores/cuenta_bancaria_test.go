@@ -24,7 +24,7 @@ func ejemploCuentaBancaria() *models.CuentaBancaria {
 		ContactoId:             &models.Contacto{Id: 1},
 		MontoCapitalAutorizado: helpers.Ptr(1.5),
 		ProveedorId:            &models.Proveedor{Id: 1},
-		UsuarioCreacionId:      1,
+		UsuarioCreacionId:      helpers.Ptr(1),
 		UsuarioModificacionId:  1,
 	}
 }
@@ -38,8 +38,10 @@ func cuerpoCuentaBancaria(t *testing.T) map[string]interface{} {
 func TestPostCuentaBancariaOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoCuentaBancaria(t)
 	delete(cuerpo, "MontoCapitalAutorizado")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPostOpcionales(t, rutaCuentaBancaria, cuerpo, []helpers.CampoOpcional{
 		{Campo: "MontoCapitalAutorizado", Columna: "monto_capital_autorizado", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -47,8 +49,10 @@ func TestPostCuentaBancariaOpcionalesOmitidos(t *testing.T) {
 func TestPostCuentaBancariaOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoCuentaBancaria(t)
 	cuerpo["MontoCapitalAutorizado"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaCuentaBancaria, cuerpo, []helpers.CampoOpcional{
 		{Campo: "MontoCapitalAutorizado", Columna: "monto_capital_autorizado", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -57,6 +61,7 @@ func TestPostCuentaBancariaOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploCuentaBancaria()
 	helpers.ProbarPostOpcionales(t, rutaCuentaBancaria, cuerpoCuentaBancaria(t), []helpers.CampoOpcional{
 		{Campo: "MontoCapitalAutorizado", Columna: "monto_capital_autorizado", Valor: helpers.Desreferenciar(ejemplo.MontoCapitalAutorizado)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
 
@@ -64,6 +69,7 @@ func TestPostCuentaBancariaOpcionalesConValor(t *testing.T) {
 func TestGetCuentaBancariaOpcionalesNull(t *testing.T) {
 	helpers.ProbarGetOpcionales(t, rutaCuentaBancaria, []helpers.CampoOpcional{
 		{Campo: "MontoCapitalAutorizado", Columna: "monto_capital_autorizado", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -72,15 +78,20 @@ func TestGetCuentaBancariaOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploCuentaBancaria()
 	helpers.ProbarGetOpcionales(t, rutaCuentaBancaria, []helpers.CampoOpcional{
 		{Campo: "MontoCapitalAutorizado", Columna: "monto_capital_autorizado", Valor: helpers.Desreferenciar(ejemplo.MontoCapitalAutorizado)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
+
+// Las pruebas de PUT cubren los campos escalares opcionales.
 
 // TestPutCuentaBancariaOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
 func TestPutCuentaBancariaOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoCuentaBancaria(t)
 	delete(cuerpo, "MontoCapitalAutorizado")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaCuentaBancaria, cuerpo, []helpers.CampoOpcional{
 		{Campo: "MontoCapitalAutorizado", Columna: "monto_capital_autorizado", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -88,8 +99,10 @@ func TestPutCuentaBancariaOpcionalesOmitidos(t *testing.T) {
 func TestPutCuentaBancariaOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoCuentaBancaria(t)
 	cuerpo["MontoCapitalAutorizado"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaCuentaBancaria, cuerpo, []helpers.CampoOpcional{
 		{Campo: "MontoCapitalAutorizado", Columna: "monto_capital_autorizado", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -98,5 +111,6 @@ func TestPutCuentaBancariaOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploCuentaBancaria()
 	helpers.ProbarPutOpcionales(t, rutaCuentaBancaria, cuerpoCuentaBancaria(t), []helpers.CampoOpcional{
 		{Campo: "MontoCapitalAutorizado", Columna: "monto_capital_autorizado", Valor: helpers.Desreferenciar(ejemplo.MontoCapitalAutorizado)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }

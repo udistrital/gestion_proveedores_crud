@@ -20,7 +20,7 @@ func TestProveedorDescripcionPortafolio(t *testing.T) {
 			TipoProveedor:         1,
 			Consentimiento:        helpers.Ptr(true),
 			TerceroId:             helpers.Ptr(1),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if _, err := models.AddProveedor(m); err != nil {
@@ -34,7 +34,7 @@ func TestProveedorDescripcionPortafolio(t *testing.T) {
 			TipoProveedor:         1,
 			Consentimiento:        helpers.Ptr(true),
 			TerceroId:             helpers.Ptr(1),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			DescripcionPortafolio: nil,
 		}
@@ -50,7 +50,7 @@ func TestProveedorDescripcionPortafolio(t *testing.T) {
 			DescripcionPortafolio: helpers.Ptr("Prueba"),
 			Consentimiento:        helpers.Ptr(true),
 			TerceroId:             helpers.Ptr(1),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.DescripcionPortafolio)
@@ -94,7 +94,7 @@ func TestProveedorDescripcionPortafolioUpdate(t *testing.T) {
 			TipoProveedor:         1,
 			Consentimiento:        helpers.Ptr(true),
 			TerceroId:             helpers.Ptr(1),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if err := models.UpdateProveedorById(m); err != nil {
@@ -110,7 +110,7 @@ func TestProveedorDescripcionPortafolioUpdate(t *testing.T) {
 			TipoProveedor:         1,
 			Consentimiento:        helpers.Ptr(true),
 			TerceroId:             helpers.Ptr(1),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			DescripcionPortafolio: nil,
 		}
@@ -128,7 +128,7 @@ func TestProveedorDescripcionPortafolioUpdate(t *testing.T) {
 			DescripcionPortafolio: helpers.Ptr("Prueba"),
 			Consentimiento:        helpers.Ptr(true),
 			TerceroId:             helpers.Ptr(1),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.DescripcionPortafolio)
@@ -147,7 +147,7 @@ func TestProveedorConsentimiento(t *testing.T) {
 			TipoProveedor:         1,
 			DescripcionPortafolio: helpers.Ptr("Prueba"),
 			TerceroId:             helpers.Ptr(1),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if _, err := models.AddProveedor(m); err != nil {
@@ -161,7 +161,7 @@ func TestProveedorConsentimiento(t *testing.T) {
 			TipoProveedor:         1,
 			DescripcionPortafolio: helpers.Ptr("Prueba"),
 			TerceroId:             helpers.Ptr(1),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			Consentimiento:        nil,
 		}
@@ -177,7 +177,7 @@ func TestProveedorConsentimiento(t *testing.T) {
 			DescripcionPortafolio: helpers.Ptr("Prueba"),
 			Consentimiento:        helpers.Ptr(true),
 			TerceroId:             helpers.Ptr(1),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.Consentimiento)
@@ -221,7 +221,7 @@ func TestProveedorConsentimientoUpdate(t *testing.T) {
 			TipoProveedor:         1,
 			DescripcionPortafolio: helpers.Ptr("Prueba"),
 			TerceroId:             helpers.Ptr(1),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if err := models.UpdateProveedorById(m); err != nil {
@@ -237,7 +237,7 @@ func TestProveedorConsentimientoUpdate(t *testing.T) {
 			TipoProveedor:         1,
 			DescripcionPortafolio: helpers.Ptr("Prueba"),
 			TerceroId:             helpers.Ptr(1),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			Consentimiento:        nil,
 		}
@@ -255,7 +255,7 @@ func TestProveedorConsentimientoUpdate(t *testing.T) {
 			DescripcionPortafolio: helpers.Ptr("Prueba"),
 			Consentimiento:        helpers.Ptr(true),
 			TerceroId:             helpers.Ptr(1),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.Consentimiento)
@@ -274,7 +274,7 @@ func TestProveedorTerceroId(t *testing.T) {
 			TipoProveedor:         1,
 			DescripcionPortafolio: helpers.Ptr("Prueba"),
 			Consentimiento:        helpers.Ptr(true),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if _, err := models.AddProveedor(m); err != nil {
@@ -288,7 +288,7 @@ func TestProveedorTerceroId(t *testing.T) {
 			TipoProveedor:         1,
 			DescripcionPortafolio: helpers.Ptr("Prueba"),
 			Consentimiento:        helpers.Ptr(true),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			TerceroId:             nil,
 		}
@@ -304,7 +304,7 @@ func TestProveedorTerceroId(t *testing.T) {
 			DescripcionPortafolio: helpers.Ptr("Prueba"),
 			Consentimiento:        helpers.Ptr(true),
 			TerceroId:             helpers.Ptr(1),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.TerceroId)
@@ -348,7 +348,7 @@ func TestProveedorTerceroIdUpdate(t *testing.T) {
 			TipoProveedor:         1,
 			DescripcionPortafolio: helpers.Ptr("Prueba"),
 			Consentimiento:        helpers.Ptr(true),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if err := models.UpdateProveedorById(m); err != nil {
@@ -364,7 +364,7 @@ func TestProveedorTerceroIdUpdate(t *testing.T) {
 			TipoProveedor:         1,
 			DescripcionPortafolio: helpers.Ptr("Prueba"),
 			Consentimiento:        helpers.Ptr(true),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			TerceroId:             nil,
 		}
@@ -382,7 +382,7 @@ func TestProveedorTerceroIdUpdate(t *testing.T) {
 			DescripcionPortafolio: helpers.Ptr("Prueba"),
 			Consentimiento:        helpers.Ptr(true),
 			TerceroId:             helpers.Ptr(1),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.TerceroId)
@@ -390,5 +390,132 @@ func TestProveedorTerceroIdUpdate(t *testing.T) {
 			t.Fatal("No se pudo actualizar Proveedor:", err)
 		}
 		helpers.VerificarColumnaEnviada(t, "tercero_id", esperado)
+	})
+}
+
+// TestProveedorUsuarioCreacionId verifica el valor de usuario_creacion_id en el INSERT para
+// los tres casos del campo UsuarioCreacionId.
+func TestProveedorUsuarioCreacionId(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		m := &models.Proveedor{
+			TipoProveedor:         1,
+			DescripcionPortafolio: helpers.Ptr("Prueba"),
+			Consentimiento:        helpers.Ptr(true),
+			TerceroId:             helpers.Ptr(1),
+			UsuarioModificacionId: 1,
+		}
+		if _, err := models.AddProveedor(m); err != nil {
+			t.Fatal("No se pudo agregar Proveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		m := &models.Proveedor{
+			TipoProveedor:         1,
+			DescripcionPortafolio: helpers.Ptr("Prueba"),
+			Consentimiento:        helpers.Ptr(true),
+			TerceroId:             helpers.Ptr(1),
+			UsuarioModificacionId: 1,
+			UsuarioCreacionId:     nil,
+		}
+		if _, err := models.AddProveedor(m); err != nil {
+			t.Fatal("No se pudo agregar Proveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		m := &models.Proveedor{
+			TipoProveedor:         1,
+			DescripcionPortafolio: helpers.Ptr("Prueba"),
+			Consentimiento:        helpers.Ptr(true),
+			TerceroId:             helpers.Ptr(1),
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: 1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if _, err := models.AddProveedor(m); err != nil {
+			t.Fatal("No se pudo agregar Proveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+	})
+}
+
+// TestProveedorUsuarioCreacionIdGet verifica la lectura de usuario_creacion_id: NULL en la base
+// de datos llega como nil y un valor llega igual.
+func TestProveedorUsuarioCreacionIdGet(t *testing.T) {
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
+		v, err := models.GetProveedorById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar Proveedor:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioCreacionId", nil, helpers.Desreferenciar(v.UsuarioCreacionId))
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		esperado := helpers.Desreferenciar(helpers.Ptr(1))
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": esperado})
+		v, err := models.GetProveedorById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar Proveedor:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioCreacionId", esperado, helpers.Desreferenciar(v.UsuarioCreacionId))
+	})
+}
+
+// TestProveedorUsuarioCreacionIdUpdate verifica el valor de usuario_creacion_id en el UPDATE
+// para los tres casos del campo UsuarioCreacionId.
+func TestProveedorUsuarioCreacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.Proveedor{
+			Id:                    1,
+			TipoProveedor:         1,
+			DescripcionPortafolio: helpers.Ptr("Prueba"),
+			Consentimiento:        helpers.Ptr(true),
+			TerceroId:             helpers.Ptr(1),
+			UsuarioModificacionId: 1,
+		}
+		if err := models.UpdateProveedorById(m); err != nil {
+			t.Fatal("No se pudo actualizar Proveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.Proveedor{
+			Id:                    1,
+			TipoProveedor:         1,
+			DescripcionPortafolio: helpers.Ptr("Prueba"),
+			Consentimiento:        helpers.Ptr(true),
+			TerceroId:             helpers.Ptr(1),
+			UsuarioModificacionId: 1,
+			UsuarioCreacionId:     nil,
+		}
+		if err := models.UpdateProveedorById(m); err != nil {
+			t.Fatal("No se pudo actualizar Proveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.Proveedor{
+			Id:                    1,
+			TipoProveedor:         1,
+			DescripcionPortafolio: helpers.Ptr("Prueba"),
+			Consentimiento:        helpers.Ptr(true),
+			TerceroId:             helpers.Ptr(1),
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: 1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if err := models.UpdateProveedorById(m); err != nil {
+			t.Fatal("No se pudo actualizar Proveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
 	})
 }

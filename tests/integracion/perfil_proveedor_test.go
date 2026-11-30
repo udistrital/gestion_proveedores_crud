@@ -109,3 +109,33 @@ func TestPerfilProveedorProveedorIdInexistente(t *testing.T) {
 	helpers.ProbarPutFKInexistente(t, rutaPerfilProveedor, tablaPerfilProveedor, creado.Id, "ProveedorId")
 	t.Log("TestPerfilProveedorProveedorIdInexistente Finalizado Correctamente (OK)")
 }
+
+// El campo UsuarioCreacionId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestPerfilProveedorUsuarioCreacionIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostPerfilProveedor(t)
+	delete(cuerpo, "UsuarioCreacionId")
+	id := helpers.CrearPorPost(t, rutaPerfilProveedor, tablaPerfilProveedor, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaPerfilProveedor, id); dato["UsuarioCreacionId"] != nil {
+		t.Error("Se esperaba UsuarioCreacionId nulo al omitirlo y se obtuvo", dato["UsuarioCreacionId"])
+	}
+	if valor := helpers.Fila(t, tablaPerfilProveedor, id)["usuario_creacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al omitir UsuarioCreacionId y se obtuvo", valor)
+	}
+	t.Log("TestPerfilProveedorUsuarioCreacionIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestPerfilProveedorUsuarioCreacionIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostPerfilProveedor(t)
+	cuerpo["UsuarioCreacionId"] = nil
+	id := helpers.CrearPorPost(t, rutaPerfilProveedor, tablaPerfilProveedor, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaPerfilProveedor, id); dato["UsuarioCreacionId"] != nil {
+		t.Error("Se esperaba UsuarioCreacionId nulo al enviar null y se obtuvo", dato["UsuarioCreacionId"])
+	}
+	if valor := helpers.Fila(t, tablaPerfilProveedor, id)["usuario_creacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestPerfilProveedorUsuarioCreacionIdOpcionalNulo Finalizado Correctamente (OK)")
+}

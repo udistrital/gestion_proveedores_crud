@@ -22,7 +22,7 @@ func cuerpoValidacionActividadEconomicaProveedor(t *testing.T) map[string]interf
 	return helpers.AMapa(t, &models.ActividadEconomicaProveedor{
 		ProveedorId:           &models.Proveedor{Id: 1},
 		ActividadEconomicaId:  1,
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	})
 }

@@ -26,7 +26,7 @@ func cuerpoValidacionCuentaBancaria(t *testing.T) map[string]interface{} {
 		ContactoId:             &models.Contacto{Id: 1},
 		MontoCapitalAutorizado: helpers.Ptr(1.5),
 		ProveedorId:            &models.Proveedor{Id: 1},
-		UsuarioCreacionId:      1,
+		UsuarioCreacionId:      helpers.Ptr(1),
 		UsuarioModificacionId:  1,
 	})
 }

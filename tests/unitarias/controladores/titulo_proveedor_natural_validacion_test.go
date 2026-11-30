@@ -24,7 +24,7 @@ func cuerpoValidacionTituloProveedorNatural(t *testing.T) map[string]interface{}
 		NucleoBasicoConocimientoSniesId: 1,
 		ProveedorId:                     &models.Proveedor{Id: 1},
 		PerfilId:                        1,
-		UsuarioCreacionId:               1,
+		UsuarioCreacionId:               helpers.Ptr(1),
 		UsuarioModificacionId:           1,
 	})
 }

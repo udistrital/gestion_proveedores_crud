@@ -23,7 +23,7 @@ func cuerpoValidacionPersonaJuridicaTipoEntidad(t *testing.T) map[string]interfa
 		NombrePerfilEntidad:   helpers.Ptr("Prueba"),
 		TipoEntidadId:         1,
 		PersonaJuridicaId:     &models.ProveedorJuridico{Id: 1},
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	})
 }

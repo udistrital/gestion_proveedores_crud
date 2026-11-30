@@ -40,6 +40,7 @@ Si un modelo no tiene controlador ni ruta, se omite.
 
 - **Campo opcional (escalar puntero).** Un campo cuyo tipo en el modelo es puntero (`*string`, `*int`, `*float64`...) y **no** es llave foránea. Representa una columna que admite `NULL`. El generador produce pruebas específicas de opcionalidad para cada uno de estos campos. Los produce el migrador `scripts/migrar_opcionales`.
 - **Llave foránea (`rel(fk)`).** Campo que referencia a otro modelo. Es obligatoria cuando no tiene `null`, opcional cuando sí.
+- **`UsuarioCreacionId` actualizable.** El PUT acepta el campo y permite cambiarlo a un valor o a `null`. `Update<E>ById` lo incluye entre sus columnas actualizables por defecto. Las pruebas unitarias comprueban que el controlador y el modelo envían los valores, y `ProbarPut` en integración comprueba que el valor persistido coincide con el enviado.
 - **Id autogenerado.** El generador reconoce `serial`, `nextval(...)` e `IDENTITY` en el SQL; esos Id se omiten de los cuerpos de POST unitarios.
 - **Id explícito.** Si el SQL no autogenera `id`, o si `id` es llave foránea a otra tabla, las pruebas unitarias incluyen un Id de ejemplo. En integración, la relación de clave compartida se crea primero y se reutiliza el Id del padre.
 - **Valores de ejemplo.** Según el tipo: UUID fijo para `type(uuid)`, `{"prueba": true}` para columnas `json`/`jsonb`, `"Prueba"` (recortado a la longitud de la columna) para texto, `1` para `int`, `int16(2026)`, una fecha fija para `time.Time`, `models.NuevaFecha(2026, time.January, 15)` para `models.Fecha` (columnas `date`), `1.5` para `float64`, `true` para `bool`. Las llaves foráneas usan un registro recién creado (en integración) o `{Id: 1}` (en unitarias).
@@ -51,7 +52,7 @@ El generador emite tres capas, cada una en su carpeta, más una capa de helpers 
 | Capa | Carpeta | Base de datos | Qué prueba |
 | -- | -- | -- | -- |
 | Integración | `tests/integracion` | PostgreSQL real (variables `GESTION_PERSONAS_CRUD_PG*`) | El ciclo CRUD completo de cada controlador contra una base de datos real, incluido el ordenamiento de `GetAll`. |
-| Unitaria de controlador | `tests/unitarias/controladores` | Falsa (en memoria) | El POST/GET/PUT con campos opcionales, el ordenamiento del `GetAll`, el rechazo de un Id de ruta no numérico y de los campos obligatorios ausentes de cada controlador, sin servidor de base de datos. |
+| Unitaria de controlador | `tests/unitarias/controladores` | Falsa (en memoria) | El POST/GET/PUT con campos opcionales, incluida la modificación de `UsuarioCreacionId` a valor, omitido o `null`, el ordenamiento del `GetAll`, el rechazo de un Id de ruta no numérico y de campos obligatorios ausentes, sin servidor de base de datos. |
 | Unitaria de modelo | `tests/unitarias/modelos` | Falsa (en memoria) | El SQL que `models.Add`/`Update`/`Get` envía y lee para cada campo opcional, y el SQL y los errores del ordenamiento de `GetAll<E>`. |
 | Helpers | `tests/helpers` | — | Utilidades compartidas por todas las capas. |
 
@@ -117,7 +118,7 @@ Pruebas CRUD de alto nivel usadas por la capa de integración.
 | `ContieneId(lista, id)` | Indica si la lista contiene un objeto con ese Id. |
 | `ProbarGetAll(t, ruta, tabla, id)` | Prueba el GetAll completo: filtro por Id, lista vacía, `Total`, `limit`/`offset`, `order` asc/desc, `fields`, `sortby` sin `order` (igual que asc), y 400 ante `sortby` inexistente, `order` inválido o filtros mal formados. |
 | `VerificarFKExpandida(t, dato, campo, relacionado)` | Comprueba que la llave foránea venga expandida con los datos del relacionado (anidados solo por Id). |
-| `ProbarPut(t, ruta, tabla, id, campo, valor, columna)` | Prueba el PUT: actualiza el campo, conserva `fecha_creacion`/`usuario_creacion_id`, actualiza `fecha_modificacion`, y 400/404 ante Id distinto, JSON inválido, Id inexistente o Id no numérico. |
+| `ProbarPut(t, ruta, tabla, id, campo, valor, columna)` | Prueba el PUT: actualiza el campo y `usuario_creacion_id` con el valor enviado, conserva `fecha_creacion`, actualiza `fecha_modificacion`, y 400/404 ante Id distinto, JSON inválido, Id inexistente o Id no numérico. |
 | `ProbarDelete(t, ruta, tabla, id)` | Prueba el borrado lógico: 200, `activo=false`, `fecha_modificacion` actualizada, demás columnas intactas, registro aún consultable y 404 ante Id inexistente o no numérico. |
 
 ### `validacion.go` (copiado)
@@ -216,7 +217,7 @@ Un archivo por controlador. Prueban el ciclo CRUD completo contra PostgreSQL. To
 | `Test<E>Post` | Creación. Con Id autoincremental: dos POST dan Ids crecientes y se ignora el Id enviado. En relación 1:1: el Id es obligatorio y debe existir. Las llaves foráneas obligatorias no pueden ir nulas. El servicio asigna `Activo=true` y las fechas. JSON inválido → 400. | Cuerpo válido con `Activo=false`, fechas de cliente e Id inexistente. | 201 y registro con campos administrados correctos; 400 ante cuerpos inválidos o FK obligatoria nula. |
 | `Test<E>GetOne` | Consulta por Id, con llaves foráneas expandidas. Id inexistente/no numérico → 404. | Id de un registro creado. | 200 con el objeto y sus FK expandidas; 404 para Id inexistente. |
 | `Test<E>GetAll` | Filtro por Id y por cada FK, lista vacía sin resultados, `Total`, paginación (`limit`/`offset`), orden asc/desc, `sortby` sin `order` (igual que asc), `fields` y 400 ante `sortby` inexistente, `order` inválido o filtros mal formados. | Registro creado y parámetros `query`/`sortby`/`order`/`limit`/`offset`/`fields`. | Listas y `Total` coherentes con cada filtro; FK expandidas; 400 ante parámetros mal formados. |
-| `Test<E>Put` | Actualiza un campo (primer texto editable; si no hay, primer entero; último recurso `UsuarioModificacionId`). Conserva creación, actualiza modificación, 400/404 ante Id distinto o inexistente. | Registro creado + nuevo valor del campo. | 200 y columna actualizada; `fecha_creacion`/`usuario_creacion_id` intactos; 400/404 en los casos de error. |
+| `Test<E>Put` | Actualiza un campo (primer texto editable; si no hay, primer entero; último recurso `UsuarioModificacionId`) y `UsuarioCreacionId`. Conserva la fecha de creación y actualiza la de modificación. | Registro creado + nuevo valor del campo. | 200 y columnas actualizadas; `fecha_creacion` intacta; 400/404 ante Id distinto o inexistente. |
 | `Test<E>Delete` | Borrado lógico. | Id de un registro creado. | 200, `activo=false`, `fecha_modificacion` actualizada, resto intacto, aún consultable; 404 ante Id inexistente. |
 | `Test<E>Fechas` | Solo entidades con columnas `date`: GET devuelve cada una solo con el día guardado; dos GET + PUT no las cambian. | Registro creado por POST. | `2026-01-15` en el JSON e igual a la columna; columnas intactas tras los PUT. |
 | `Test<E><FK>Inexistente` | Por cada FK (obligatoria u opcional): la FK debe referenciar un registro existente. | Cuerpo de POST y de PUT con la FK `{Id: 999999999}`. | 400 en ambos; no se crea ningún registro y el existente no cambia. |
@@ -235,7 +236,7 @@ Un archivo por entidad **con campos opcionales**. Ejercen el POST/GET/PUT del co
 | `TestPost<E>OpcionalesConValor` | POST con los campos opcionales con su valor. | Cuerpo con los valores de ejemplo. | El INSERT envía el valor y la respuesta lo devuelve igual. |
 | `TestGet<E>OpcionalesNull` | GET cuando la base falsa devuelve `NULL`. | Fila falsa con las columnas en `NULL`. | La respuesta trae los campos `null`. |
 | `TestGet<E>OpcionalesConValor` | GET cuando la base falsa devuelve valores. | Fila falsa con los valores. | La respuesta devuelve esos valores. |
-| `TestPut<E>OpcionalesOmitidos` | PUT sin los campos opcionales. | Cuerpo sin esos campos. | El UPDATE envía `NULL` y la respuesta los trae `null`. |
+| `TestPut<E>OpcionalesOmitidos` | PUT sin los campos opcionales que el PUT actualiza. | Cuerpo sin esos campos. | El UPDATE envía `NULL` y la respuesta los trae `null`. |
 | `TestPut<E>OpcionalesNull` | PUT con los campos en `null`. | Cuerpo con los campos en `null`. | Igual que el anterior. |
 | `TestPut<E>OpcionalesConValor` | PUT con los campos con su valor. | Cuerpo con los valores. | El UPDATE envía el valor y la respuesta lo devuelve. |
 
@@ -247,7 +248,7 @@ Un archivo por entidad **con campos opcionales**. Verifican directamente el SQL 
 | -- | -- | -- | -- |
 | `Test<E><Campo>` (sobre `Add<E>`) | `omitido`, `null`, `valor` | Valor que el **INSERT** envía para la columna según cómo venga el campo. | `omitido`/`null` → la columna va `NULL`; `valor` → va el valor. |
 | `Test<E><Campo>Get` (sobre `Get<E>ById`) | `null`, `valor` | Lectura de la columna desde la base falsa. | `NULL` llega como `nil`; un valor llega igual. |
-| `Test<E><Campo>Update` (sobre `Update<E>ById`) | `omitido`, `null`, `valor` | Valor que el **UPDATE** envía para la columna. | `omitido`/`null` → la columna va `NULL`; `valor` → va el valor. |
+| `Test<E><Campo>Update` (sobre `Update<E>ById`) | `omitido`, `null`, `valor` | Valor que el **UPDATE** envía para la columna actualizable. | `omitido`/`null` → la columna va `NULL`; `valor` → va el valor. |
 
 En las tres, el campo bajo prueba se omite, se pone en `nil` o se asigna su valor, manteniendo el resto de los campos con sus ejemplos. La verificación usa `VerificarColumnaEnviada` (para INSERT/UPDATE) o `VerificarValorLeido` (para GET).
 

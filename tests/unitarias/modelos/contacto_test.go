@@ -22,7 +22,7 @@ func TestContactoNombreContacto(t *testing.T) {
 			TipoCanalContactoId:   1,
 			Proposito:             "Prueba",
 			Extension:             helpers.Ptr("Prueba"),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if _, err := models.AddContacto(m); err != nil {
@@ -38,7 +38,7 @@ func TestContactoNombreContacto(t *testing.T) {
 			TipoCanalContactoId:   1,
 			Proposito:             "Prueba",
 			Extension:             helpers.Ptr("Prueba"),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			NombreContacto:        nil,
 		}
@@ -56,7 +56,7 @@ func TestContactoNombreContacto(t *testing.T) {
 			TipoCanalContactoId:   1,
 			Proposito:             "Prueba",
 			Extension:             helpers.Ptr("Prueba"),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.NombreContacto)
@@ -102,7 +102,7 @@ func TestContactoNombreContactoUpdate(t *testing.T) {
 			TipoCanalContactoId:   1,
 			Proposito:             "Prueba",
 			Extension:             helpers.Ptr("Prueba"),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if err := models.UpdateContactoById(m); err != nil {
@@ -120,7 +120,7 @@ func TestContactoNombreContactoUpdate(t *testing.T) {
 			TipoCanalContactoId:   1,
 			Proposito:             "Prueba",
 			Extension:             helpers.Ptr("Prueba"),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			NombreContacto:        nil,
 		}
@@ -140,7 +140,7 @@ func TestContactoNombreContactoUpdate(t *testing.T) {
 			TipoCanalContactoId:   1,
 			Proposito:             "Prueba",
 			Extension:             helpers.Ptr("Prueba"),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.NombreContacto)
@@ -161,7 +161,7 @@ func TestContactoExtension(t *testing.T) {
 			ProveedorId:           &models.Proveedor{Id: 1},
 			TipoCanalContactoId:   1,
 			Proposito:             "Prueba",
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if _, err := models.AddContacto(m); err != nil {
@@ -177,7 +177,7 @@ func TestContactoExtension(t *testing.T) {
 			ProveedorId:           &models.Proveedor{Id: 1},
 			TipoCanalContactoId:   1,
 			Proposito:             "Prueba",
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			Extension:             nil,
 		}
@@ -195,7 +195,7 @@ func TestContactoExtension(t *testing.T) {
 			TipoCanalContactoId:   1,
 			Proposito:             "Prueba",
 			Extension:             helpers.Ptr("Prueba"),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.Extension)
@@ -241,7 +241,7 @@ func TestContactoExtensionUpdate(t *testing.T) {
 			ProveedorId:           &models.Proveedor{Id: 1},
 			TipoCanalContactoId:   1,
 			Proposito:             "Prueba",
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if err := models.UpdateContactoById(m); err != nil {
@@ -259,7 +259,7 @@ func TestContactoExtensionUpdate(t *testing.T) {
 			ProveedorId:           &models.Proveedor{Id: 1},
 			TipoCanalContactoId:   1,
 			Proposito:             "Prueba",
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			Extension:             nil,
 		}
@@ -279,7 +279,7 @@ func TestContactoExtensionUpdate(t *testing.T) {
 			TipoCanalContactoId:   1,
 			Proposito:             "Prueba",
 			Extension:             helpers.Ptr("Prueba"),
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.Extension)
@@ -287,5 +287,144 @@ func TestContactoExtensionUpdate(t *testing.T) {
 			t.Fatal("No se pudo actualizar Contacto:", err)
 		}
 		helpers.VerificarColumnaEnviada(t, "extension", esperado)
+	})
+}
+
+// TestContactoUsuarioCreacionId verifica el valor de usuario_creacion_id en el INSERT para
+// los tres casos del campo UsuarioCreacionId.
+func TestContactoUsuarioCreacionId(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		m := &models.Contacto{
+			NombreContacto:        helpers.Ptr("Prueba"),
+			ValorEspecifico:       "Prueba",
+			ProveedorId:           &models.Proveedor{Id: 1},
+			TipoCanalContactoId:   1,
+			Proposito:             "Prueba",
+			Extension:             helpers.Ptr("Prueba"),
+			UsuarioModificacionId: 1,
+		}
+		if _, err := models.AddContacto(m); err != nil {
+			t.Fatal("No se pudo agregar Contacto:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		m := &models.Contacto{
+			NombreContacto:        helpers.Ptr("Prueba"),
+			ValorEspecifico:       "Prueba",
+			ProveedorId:           &models.Proveedor{Id: 1},
+			TipoCanalContactoId:   1,
+			Proposito:             "Prueba",
+			Extension:             helpers.Ptr("Prueba"),
+			UsuarioModificacionId: 1,
+			UsuarioCreacionId:     nil,
+		}
+		if _, err := models.AddContacto(m); err != nil {
+			t.Fatal("No se pudo agregar Contacto:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		m := &models.Contacto{
+			NombreContacto:        helpers.Ptr("Prueba"),
+			ValorEspecifico:       "Prueba",
+			ProveedorId:           &models.Proveedor{Id: 1},
+			TipoCanalContactoId:   1,
+			Proposito:             "Prueba",
+			Extension:             helpers.Ptr("Prueba"),
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: 1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if _, err := models.AddContacto(m); err != nil {
+			t.Fatal("No se pudo agregar Contacto:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+	})
+}
+
+// TestContactoUsuarioCreacionIdGet verifica la lectura de usuario_creacion_id: NULL en la base
+// de datos llega como nil y un valor llega igual.
+func TestContactoUsuarioCreacionIdGet(t *testing.T) {
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
+		v, err := models.GetContactoById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar Contacto:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioCreacionId", nil, helpers.Desreferenciar(v.UsuarioCreacionId))
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		esperado := helpers.Desreferenciar(helpers.Ptr(1))
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": esperado})
+		v, err := models.GetContactoById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar Contacto:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioCreacionId", esperado, helpers.Desreferenciar(v.UsuarioCreacionId))
+	})
+}
+
+// TestContactoUsuarioCreacionIdUpdate verifica el valor de usuario_creacion_id en el UPDATE
+// para los tres casos del campo UsuarioCreacionId.
+func TestContactoUsuarioCreacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.Contacto{
+			Id:                    1,
+			NombreContacto:        helpers.Ptr("Prueba"),
+			ValorEspecifico:       "Prueba",
+			ProveedorId:           &models.Proveedor{Id: 1},
+			TipoCanalContactoId:   1,
+			Proposito:             "Prueba",
+			Extension:             helpers.Ptr("Prueba"),
+			UsuarioModificacionId: 1,
+		}
+		if err := models.UpdateContactoById(m); err != nil {
+			t.Fatal("No se pudo actualizar Contacto:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.Contacto{
+			Id:                    1,
+			NombreContacto:        helpers.Ptr("Prueba"),
+			ValorEspecifico:       "Prueba",
+			ProveedorId:           &models.Proveedor{Id: 1},
+			TipoCanalContactoId:   1,
+			Proposito:             "Prueba",
+			Extension:             helpers.Ptr("Prueba"),
+			UsuarioModificacionId: 1,
+			UsuarioCreacionId:     nil,
+		}
+		if err := models.UpdateContactoById(m); err != nil {
+			t.Fatal("No se pudo actualizar Contacto:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.Contacto{
+			Id:                    1,
+			NombreContacto:        helpers.Ptr("Prueba"),
+			ValorEspecifico:       "Prueba",
+			ProveedorId:           &models.Proveedor{Id: 1},
+			TipoCanalContactoId:   1,
+			Proposito:             "Prueba",
+			Extension:             helpers.Ptr("Prueba"),
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: 1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if err := models.UpdateContactoById(m); err != nil {
+			t.Fatal("No se pudo actualizar Contacto:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
 	})
 }

@@ -185,3 +185,33 @@ func TestCuentaBancariaMontoCapitalAutorizadoOpcionalNulo(t *testing.T) {
 	}
 	t.Log("TestCuentaBancariaMontoCapitalAutorizadoOpcionalNulo Finalizado Correctamente (OK)")
 }
+
+// El campo UsuarioCreacionId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestCuentaBancariaUsuarioCreacionIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostCuentaBancaria(t)
+	delete(cuerpo, "UsuarioCreacionId")
+	id := helpers.CrearPorPost(t, rutaCuentaBancaria, tablaCuentaBancaria, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaCuentaBancaria, id); dato["UsuarioCreacionId"] != nil {
+		t.Error("Se esperaba UsuarioCreacionId nulo al omitirlo y se obtuvo", dato["UsuarioCreacionId"])
+	}
+	if valor := helpers.Fila(t, tablaCuentaBancaria, id)["usuario_creacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al omitir UsuarioCreacionId y se obtuvo", valor)
+	}
+	t.Log("TestCuentaBancariaUsuarioCreacionIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestCuentaBancariaUsuarioCreacionIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostCuentaBancaria(t)
+	cuerpo["UsuarioCreacionId"] = nil
+	id := helpers.CrearPorPost(t, rutaCuentaBancaria, tablaCuentaBancaria, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaCuentaBancaria, id); dato["UsuarioCreacionId"] != nil {
+		t.Error("Se esperaba UsuarioCreacionId nulo al enviar null y se obtuvo", dato["UsuarioCreacionId"])
+	}
+	if valor := helpers.Fila(t, tablaCuentaBancaria, id)["usuario_creacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestCuentaBancariaUsuarioCreacionIdOpcionalNulo Finalizado Correctamente (OK)")
+}

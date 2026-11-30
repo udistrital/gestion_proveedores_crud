@@ -24,7 +24,7 @@ func cuerpoValidacionProveedor(t *testing.T) map[string]interface{} {
 		DescripcionPortafolio: helpers.Ptr("Prueba"),
 		Consentimiento:        helpers.Ptr(true),
 		TerceroId:             helpers.Ptr(1),
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	})
 }

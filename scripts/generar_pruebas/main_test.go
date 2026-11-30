@@ -134,3 +134,34 @@ func TestPlantillasUsanVariablesGestionPersonas(t *testing.T) {
 		})
 	}
 }
+
+func TestCompletarTrataUsuarioCreacionIdNullableComoOpcionalActualizable(t *testing.T) {
+	entidad := &Entidad{
+		Nombre: "Registro",
+		Tabla:  "registro",
+		Campos: []Campo{
+			{Nombre: "UsuarioCreacionId", Tipo: "*int", Columna: "usuario_creacion_id", Puntero: true},
+		},
+	}
+	esquema := &tablaSQL{
+		Columnas: map[string]columnaSQL{
+			"usuario_creacion_id": {Tipo: "integer"},
+		},
+		FKs: map[string]string{},
+	}
+
+	completar(entidad, esquema, nil)
+
+	if len(entidad.EscalaresOpc) != 1 || entidad.EscalaresOpc[0].Nombre != "UsuarioCreacionId" {
+		t.Fatalf("UsuarioCreacionId nullable no se incluyó entre los campos opcionales: %+v", entidad.EscalaresOpc)
+	}
+	if !entidad.EscalaresOpc[0].Puntero {
+		t.Error("UsuarioCreacionId nullable no quedó marcado como puntero")
+	}
+	if !entidad.EscalaresOpc[0].Actualizable {
+		t.Error("UsuarioCreacionId nullable no quedó marcado como actualizable")
+	}
+	if len(entidad.EscalaresOpcPut) != 1 || entidad.EscalaresOpcPut[0].Nombre != "UsuarioCreacionId" {
+		t.Fatalf("UsuarioCreacionId nullable no se incluyó entre los campos opcionales de PUT: %+v", entidad.EscalaresOpcPut)
+	}
+}

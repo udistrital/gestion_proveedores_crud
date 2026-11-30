@@ -19,7 +19,7 @@ func TestPersonaJuridicaTipoEntidadNombrePerfilEntidad(t *testing.T) {
 		m := &models.PersonaJuridicaTipoEntidad{
 			TipoEntidadId:         1,
 			PersonaJuridicaId:     &models.ProveedorJuridico{Id: 1},
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if _, err := models.AddPersonaJuridicaTipoEntidad(m); err != nil {
@@ -32,7 +32,7 @@ func TestPersonaJuridicaTipoEntidadNombrePerfilEntidad(t *testing.T) {
 		m := &models.PersonaJuridicaTipoEntidad{
 			TipoEntidadId:         1,
 			PersonaJuridicaId:     &models.ProveedorJuridico{Id: 1},
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			NombrePerfilEntidad:   nil,
 		}
@@ -47,7 +47,7 @@ func TestPersonaJuridicaTipoEntidadNombrePerfilEntidad(t *testing.T) {
 			NombrePerfilEntidad:   helpers.Ptr("Prueba"),
 			TipoEntidadId:         1,
 			PersonaJuridicaId:     &models.ProveedorJuridico{Id: 1},
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.NombrePerfilEntidad)
@@ -90,7 +90,7 @@ func TestPersonaJuridicaTipoEntidadNombrePerfilEntidadUpdate(t *testing.T) {
 			Id:                    1,
 			TipoEntidadId:         1,
 			PersonaJuridicaId:     &models.ProveedorJuridico{Id: 1},
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if err := models.UpdatePersonaJuridicaTipoEntidadById(m); err != nil {
@@ -105,7 +105,7 @@ func TestPersonaJuridicaTipoEntidadNombrePerfilEntidadUpdate(t *testing.T) {
 			Id:                    1,
 			TipoEntidadId:         1,
 			PersonaJuridicaId:     &models.ProveedorJuridico{Id: 1},
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			NombrePerfilEntidad:   nil,
 		}
@@ -122,7 +122,7 @@ func TestPersonaJuridicaTipoEntidadNombrePerfilEntidadUpdate(t *testing.T) {
 			NombrePerfilEntidad:   helpers.Ptr("Prueba"),
 			TipoEntidadId:         1,
 			PersonaJuridicaId:     &models.ProveedorJuridico{Id: 1},
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.NombrePerfilEntidad)
@@ -130,5 +130,126 @@ func TestPersonaJuridicaTipoEntidadNombrePerfilEntidadUpdate(t *testing.T) {
 			t.Fatal("No se pudo actualizar PersonaJuridicaTipoEntidad:", err)
 		}
 		helpers.VerificarColumnaEnviada(t, "nombre_perfil_entidad", esperado)
+	})
+}
+
+// TestPersonaJuridicaTipoEntidadUsuarioCreacionId verifica el valor de usuario_creacion_id en el INSERT para
+// los tres casos del campo UsuarioCreacionId.
+func TestPersonaJuridicaTipoEntidadUsuarioCreacionId(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		m := &models.PersonaJuridicaTipoEntidad{
+			NombrePerfilEntidad:   helpers.Ptr("Prueba"),
+			TipoEntidadId:         1,
+			PersonaJuridicaId:     &models.ProveedorJuridico{Id: 1},
+			UsuarioModificacionId: 1,
+		}
+		if _, err := models.AddPersonaJuridicaTipoEntidad(m); err != nil {
+			t.Fatal("No se pudo agregar PersonaJuridicaTipoEntidad:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		m := &models.PersonaJuridicaTipoEntidad{
+			NombrePerfilEntidad:   helpers.Ptr("Prueba"),
+			TipoEntidadId:         1,
+			PersonaJuridicaId:     &models.ProveedorJuridico{Id: 1},
+			UsuarioModificacionId: 1,
+			UsuarioCreacionId:     nil,
+		}
+		if _, err := models.AddPersonaJuridicaTipoEntidad(m); err != nil {
+			t.Fatal("No se pudo agregar PersonaJuridicaTipoEntidad:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		m := &models.PersonaJuridicaTipoEntidad{
+			NombrePerfilEntidad:   helpers.Ptr("Prueba"),
+			TipoEntidadId:         1,
+			PersonaJuridicaId:     &models.ProveedorJuridico{Id: 1},
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: 1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if _, err := models.AddPersonaJuridicaTipoEntidad(m); err != nil {
+			t.Fatal("No se pudo agregar PersonaJuridicaTipoEntidad:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+	})
+}
+
+// TestPersonaJuridicaTipoEntidadUsuarioCreacionIdGet verifica la lectura de usuario_creacion_id: NULL en la base
+// de datos llega como nil y un valor llega igual.
+func TestPersonaJuridicaTipoEntidadUsuarioCreacionIdGet(t *testing.T) {
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
+		v, err := models.GetPersonaJuridicaTipoEntidadById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar PersonaJuridicaTipoEntidad:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioCreacionId", nil, helpers.Desreferenciar(v.UsuarioCreacionId))
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		esperado := helpers.Desreferenciar(helpers.Ptr(1))
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": esperado})
+		v, err := models.GetPersonaJuridicaTipoEntidadById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar PersonaJuridicaTipoEntidad:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioCreacionId", esperado, helpers.Desreferenciar(v.UsuarioCreacionId))
+	})
+}
+
+// TestPersonaJuridicaTipoEntidadUsuarioCreacionIdUpdate verifica el valor de usuario_creacion_id en el UPDATE
+// para los tres casos del campo UsuarioCreacionId.
+func TestPersonaJuridicaTipoEntidadUsuarioCreacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.PersonaJuridicaTipoEntidad{
+			Id:                    1,
+			NombrePerfilEntidad:   helpers.Ptr("Prueba"),
+			TipoEntidadId:         1,
+			PersonaJuridicaId:     &models.ProveedorJuridico{Id: 1},
+			UsuarioModificacionId: 1,
+		}
+		if err := models.UpdatePersonaJuridicaTipoEntidadById(m); err != nil {
+			t.Fatal("No se pudo actualizar PersonaJuridicaTipoEntidad:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.PersonaJuridicaTipoEntidad{
+			Id:                    1,
+			NombrePerfilEntidad:   helpers.Ptr("Prueba"),
+			TipoEntidadId:         1,
+			PersonaJuridicaId:     &models.ProveedorJuridico{Id: 1},
+			UsuarioModificacionId: 1,
+			UsuarioCreacionId:     nil,
+		}
+		if err := models.UpdatePersonaJuridicaTipoEntidadById(m); err != nil {
+			t.Fatal("No se pudo actualizar PersonaJuridicaTipoEntidad:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.PersonaJuridicaTipoEntidad{
+			Id:                    1,
+			NombrePerfilEntidad:   helpers.Ptr("Prueba"),
+			TipoEntidadId:         1,
+			PersonaJuridicaId:     &models.ProveedorJuridico{Id: 1},
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: 1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if err := models.UpdatePersonaJuridicaTipoEntidadById(m); err != nil {
+			t.Fatal("No se pudo actualizar PersonaJuridicaTipoEntidad:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
 	})
 }

@@ -24,7 +24,7 @@ func ejemploContacto() *models.Contacto {
 		TipoCanalContactoId:   1,
 		Proposito:             "Prueba",
 		Extension:             helpers.Ptr("Prueba"),
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -39,9 +39,11 @@ func TestPostContactoOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoContacto(t)
 	delete(cuerpo, "NombreContacto")
 	delete(cuerpo, "Extension")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPostOpcionales(t, rutaContacto, cuerpo, []helpers.CampoOpcional{
 		{Campo: "NombreContacto", Columna: "nombre_contacto", Valor: nil},
 		{Campo: "Extension", Columna: "extension", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -50,9 +52,11 @@ func TestPostContactoOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoContacto(t)
 	cuerpo["NombreContacto"] = nil
 	cuerpo["Extension"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaContacto, cuerpo, []helpers.CampoOpcional{
 		{Campo: "NombreContacto", Columna: "nombre_contacto", Valor: nil},
 		{Campo: "Extension", Columna: "extension", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -62,6 +66,7 @@ func TestPostContactoOpcionalesConValor(t *testing.T) {
 	helpers.ProbarPostOpcionales(t, rutaContacto, cuerpoContacto(t), []helpers.CampoOpcional{
 		{Campo: "NombreContacto", Columna: "nombre_contacto", Valor: helpers.Desreferenciar(ejemplo.NombreContacto)},
 		{Campo: "Extension", Columna: "extension", Valor: helpers.Desreferenciar(ejemplo.Extension)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
 
@@ -70,6 +75,7 @@ func TestGetContactoOpcionalesNull(t *testing.T) {
 	helpers.ProbarGetOpcionales(t, rutaContacto, []helpers.CampoOpcional{
 		{Campo: "NombreContacto", Columna: "nombre_contacto", Valor: nil},
 		{Campo: "Extension", Columna: "extension", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -79,17 +85,22 @@ func TestGetContactoOpcionalesConValor(t *testing.T) {
 	helpers.ProbarGetOpcionales(t, rutaContacto, []helpers.CampoOpcional{
 		{Campo: "NombreContacto", Columna: "nombre_contacto", Valor: helpers.Desreferenciar(ejemplo.NombreContacto)},
 		{Campo: "Extension", Columna: "extension", Valor: helpers.Desreferenciar(ejemplo.Extension)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
+
+// Las pruebas de PUT cubren los campos escalares opcionales.
 
 // TestPutContactoOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
 func TestPutContactoOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoContacto(t)
 	delete(cuerpo, "NombreContacto")
 	delete(cuerpo, "Extension")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaContacto, cuerpo, []helpers.CampoOpcional{
 		{Campo: "NombreContacto", Columna: "nombre_contacto", Valor: nil},
 		{Campo: "Extension", Columna: "extension", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -98,9 +109,11 @@ func TestPutContactoOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoContacto(t)
 	cuerpo["NombreContacto"] = nil
 	cuerpo["Extension"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaContacto, cuerpo, []helpers.CampoOpcional{
 		{Campo: "NombreContacto", Columna: "nombre_contacto", Valor: nil},
 		{Campo: "Extension", Columna: "extension", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -110,5 +123,6 @@ func TestPutContactoOpcionalesConValor(t *testing.T) {
 	helpers.ProbarPutOpcionales(t, rutaContacto, cuerpoContacto(t), []helpers.CampoOpcional{
 		{Campo: "NombreContacto", Columna: "nombre_contacto", Valor: helpers.Desreferenciar(ejemplo.NombreContacto)},
 		{Campo: "Extension", Columna: "extension", Valor: helpers.Desreferenciar(ejemplo.Extension)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }

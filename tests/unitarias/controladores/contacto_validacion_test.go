@@ -26,7 +26,7 @@ func cuerpoValidacionContacto(t *testing.T) map[string]interface{} {
 		TipoCanalContactoId:   1,
 		Proposito:             "Prueba",
 		Extension:             helpers.Ptr("Prueba"),
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	})
 }

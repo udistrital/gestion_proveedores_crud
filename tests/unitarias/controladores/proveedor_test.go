@@ -22,7 +22,7 @@ func ejemploProveedor() *models.Proveedor {
 		DescripcionPortafolio: helpers.Ptr("Prueba"),
 		Consentimiento:        helpers.Ptr(true),
 		TerceroId:             helpers.Ptr(1),
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -38,10 +38,12 @@ func TestPostProveedorOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "DescripcionPortafolio")
 	delete(cuerpo, "Consentimiento")
 	delete(cuerpo, "TerceroId")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPostOpcionales(t, rutaProveedor, cuerpo, []helpers.CampoOpcional{
 		{Campo: "DescripcionPortafolio", Columna: "descripcion_portafolio", Valor: nil},
 		{Campo: "Consentimiento", Columna: "consentimiento", Valor: nil},
 		{Campo: "TerceroId", Columna: "tercero_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -51,10 +53,12 @@ func TestPostProveedorOpcionalesNull(t *testing.T) {
 	cuerpo["DescripcionPortafolio"] = nil
 	cuerpo["Consentimiento"] = nil
 	cuerpo["TerceroId"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaProveedor, cuerpo, []helpers.CampoOpcional{
 		{Campo: "DescripcionPortafolio", Columna: "descripcion_portafolio", Valor: nil},
 		{Campo: "Consentimiento", Columna: "consentimiento", Valor: nil},
 		{Campo: "TerceroId", Columna: "tercero_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -65,6 +69,7 @@ func TestPostProveedorOpcionalesConValor(t *testing.T) {
 		{Campo: "DescripcionPortafolio", Columna: "descripcion_portafolio", Valor: helpers.Desreferenciar(ejemplo.DescripcionPortafolio)},
 		{Campo: "Consentimiento", Columna: "consentimiento", Valor: helpers.Desreferenciar(ejemplo.Consentimiento)},
 		{Campo: "TerceroId", Columna: "tercero_id", Valor: helpers.Desreferenciar(ejemplo.TerceroId)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
 
@@ -74,6 +79,7 @@ func TestGetProveedorOpcionalesNull(t *testing.T) {
 		{Campo: "DescripcionPortafolio", Columna: "descripcion_portafolio", Valor: nil},
 		{Campo: "Consentimiento", Columna: "consentimiento", Valor: nil},
 		{Campo: "TerceroId", Columna: "tercero_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -84,8 +90,11 @@ func TestGetProveedorOpcionalesConValor(t *testing.T) {
 		{Campo: "DescripcionPortafolio", Columna: "descripcion_portafolio", Valor: helpers.Desreferenciar(ejemplo.DescripcionPortafolio)},
 		{Campo: "Consentimiento", Columna: "consentimiento", Valor: helpers.Desreferenciar(ejemplo.Consentimiento)},
 		{Campo: "TerceroId", Columna: "tercero_id", Valor: helpers.Desreferenciar(ejemplo.TerceroId)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
+
+// Las pruebas de PUT cubren los campos escalares opcionales.
 
 // TestPutProveedorOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
 func TestPutProveedorOpcionalesOmitidos(t *testing.T) {
@@ -93,10 +102,12 @@ func TestPutProveedorOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "DescripcionPortafolio")
 	delete(cuerpo, "Consentimiento")
 	delete(cuerpo, "TerceroId")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaProveedor, cuerpo, []helpers.CampoOpcional{
 		{Campo: "DescripcionPortafolio", Columna: "descripcion_portafolio", Valor: nil},
 		{Campo: "Consentimiento", Columna: "consentimiento", Valor: nil},
 		{Campo: "TerceroId", Columna: "tercero_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -106,10 +117,12 @@ func TestPutProveedorOpcionalesNull(t *testing.T) {
 	cuerpo["DescripcionPortafolio"] = nil
 	cuerpo["Consentimiento"] = nil
 	cuerpo["TerceroId"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaProveedor, cuerpo, []helpers.CampoOpcional{
 		{Campo: "DescripcionPortafolio", Columna: "descripcion_portafolio", Valor: nil},
 		{Campo: "Consentimiento", Columna: "consentimiento", Valor: nil},
 		{Campo: "TerceroId", Columna: "tercero_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -120,5 +133,6 @@ func TestPutProveedorOpcionalesConValor(t *testing.T) {
 		{Campo: "DescripcionPortafolio", Columna: "descripcion_portafolio", Valor: helpers.Desreferenciar(ejemplo.DescripcionPortafolio)},
 		{Campo: "Consentimiento", Columna: "consentimiento", Valor: helpers.Desreferenciar(ejemplo.Consentimiento)},
 		{Campo: "TerceroId", Columna: "tercero_id", Valor: helpers.Desreferenciar(ejemplo.TerceroId)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }

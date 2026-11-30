@@ -37,7 +37,7 @@ func ejemploProveedorNatural() *models.ProveedorNatural {
 		ValorPensionVoluntaria:            helpers.Ptr(1.5),
 		ExperienciaLaboral:                helpers.Ptr(1),
 		ExperienciaProfesional:            helpers.Ptr(1),
-		UsuarioCreacionId:                 1,
+		UsuarioCreacionId:                 helpers.Ptr(1),
 		UsuarioModificacionId:             1,
 	}
 }
@@ -67,6 +67,7 @@ func TestPostProveedorNaturalOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "ValorPensionVoluntaria")
 	delete(cuerpo, "ExperienciaLaboral")
 	delete(cuerpo, "ExperienciaProfesional")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPostOpcionales(t, rutaProveedorNatural, cuerpo, []helpers.CampoOpcional{
 		{Campo: "Cargo", Columna: "cargo", Valor: nil},
 		{Campo: "MedicinaPrepagada", Columna: "medicina_prepagada", Valor: nil},
@@ -85,6 +86,7 @@ func TestPostProveedorNaturalOpcionalesOmitidos(t *testing.T) {
 		{Campo: "ValorPensionVoluntaria", Columna: "valor_pension_voluntaria", Valor: nil},
 		{Campo: "ExperienciaLaboral", Columna: "experiencia_laboral", Valor: nil},
 		{Campo: "ExperienciaProfesional", Columna: "experiencia_profesional", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -108,6 +110,7 @@ func TestPostProveedorNaturalOpcionalesNull(t *testing.T) {
 	cuerpo["ValorPensionVoluntaria"] = nil
 	cuerpo["ExperienciaLaboral"] = nil
 	cuerpo["ExperienciaProfesional"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaProveedorNatural, cuerpo, []helpers.CampoOpcional{
 		{Campo: "Cargo", Columna: "cargo", Valor: nil},
 		{Campo: "MedicinaPrepagada", Columna: "medicina_prepagada", Valor: nil},
@@ -126,6 +129,7 @@ func TestPostProveedorNaturalOpcionalesNull(t *testing.T) {
 		{Campo: "ValorPensionVoluntaria", Columna: "valor_pension_voluntaria", Valor: nil},
 		{Campo: "ExperienciaLaboral", Columna: "experiencia_laboral", Valor: nil},
 		{Campo: "ExperienciaProfesional", Columna: "experiencia_profesional", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -150,6 +154,7 @@ func TestPostProveedorNaturalOpcionalesConValor(t *testing.T) {
 		{Campo: "ValorPensionVoluntaria", Columna: "valor_pension_voluntaria", Valor: helpers.Desreferenciar(ejemplo.ValorPensionVoluntaria)},
 		{Campo: "ExperienciaLaboral", Columna: "experiencia_laboral", Valor: helpers.Desreferenciar(ejemplo.ExperienciaLaboral)},
 		{Campo: "ExperienciaProfesional", Columna: "experiencia_profesional", Valor: helpers.Desreferenciar(ejemplo.ExperienciaProfesional)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
 
@@ -173,6 +178,7 @@ func TestGetProveedorNaturalOpcionalesNull(t *testing.T) {
 		{Campo: "ValorPensionVoluntaria", Columna: "valor_pension_voluntaria", Valor: nil},
 		{Campo: "ExperienciaLaboral", Columna: "experiencia_laboral", Valor: nil},
 		{Campo: "ExperienciaProfesional", Columna: "experiencia_profesional", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -197,8 +203,11 @@ func TestGetProveedorNaturalOpcionalesConValor(t *testing.T) {
 		{Campo: "ValorPensionVoluntaria", Columna: "valor_pension_voluntaria", Valor: helpers.Desreferenciar(ejemplo.ValorPensionVoluntaria)},
 		{Campo: "ExperienciaLaboral", Columna: "experiencia_laboral", Valor: helpers.Desreferenciar(ejemplo.ExperienciaLaboral)},
 		{Campo: "ExperienciaProfesional", Columna: "experiencia_profesional", Valor: helpers.Desreferenciar(ejemplo.ExperienciaProfesional)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
+
+// Las pruebas de PUT cubren los campos escalares opcionales.
 
 // TestPutProveedorNaturalOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
 func TestPutProveedorNaturalOpcionalesOmitidos(t *testing.T) {
@@ -220,6 +229,7 @@ func TestPutProveedorNaturalOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "ValorPensionVoluntaria")
 	delete(cuerpo, "ExperienciaLaboral")
 	delete(cuerpo, "ExperienciaProfesional")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaProveedorNatural, cuerpo, []helpers.CampoOpcional{
 		{Campo: "Cargo", Columna: "cargo", Valor: nil},
 		{Campo: "MedicinaPrepagada", Columna: "medicina_prepagada", Valor: nil},
@@ -238,6 +248,7 @@ func TestPutProveedorNaturalOpcionalesOmitidos(t *testing.T) {
 		{Campo: "ValorPensionVoluntaria", Columna: "valor_pension_voluntaria", Valor: nil},
 		{Campo: "ExperienciaLaboral", Columna: "experiencia_laboral", Valor: nil},
 		{Campo: "ExperienciaProfesional", Columna: "experiencia_profesional", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -261,6 +272,7 @@ func TestPutProveedorNaturalOpcionalesNull(t *testing.T) {
 	cuerpo["ValorPensionVoluntaria"] = nil
 	cuerpo["ExperienciaLaboral"] = nil
 	cuerpo["ExperienciaProfesional"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaProveedorNatural, cuerpo, []helpers.CampoOpcional{
 		{Campo: "Cargo", Columna: "cargo", Valor: nil},
 		{Campo: "MedicinaPrepagada", Columna: "medicina_prepagada", Valor: nil},
@@ -279,6 +291,7 @@ func TestPutProveedorNaturalOpcionalesNull(t *testing.T) {
 		{Campo: "ValorPensionVoluntaria", Columna: "valor_pension_voluntaria", Valor: nil},
 		{Campo: "ExperienciaLaboral", Columna: "experiencia_laboral", Valor: nil},
 		{Campo: "ExperienciaProfesional", Columna: "experiencia_profesional", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -303,5 +316,6 @@ func TestPutProveedorNaturalOpcionalesConValor(t *testing.T) {
 		{Campo: "ValorPensionVoluntaria", Columna: "valor_pension_voluntaria", Valor: helpers.Desreferenciar(ejemplo.ValorPensionVoluntaria)},
 		{Campo: "ExperienciaLaboral", Columna: "experiencia_laboral", Valor: helpers.Desreferenciar(ejemplo.ExperienciaLaboral)},
 		{Campo: "ExperienciaProfesional", Columna: "experiencia_profesional", Valor: helpers.Desreferenciar(ejemplo.ExperienciaProfesional)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }

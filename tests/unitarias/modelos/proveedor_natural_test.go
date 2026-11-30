@@ -34,7 +34,7 @@ func TestProveedorNaturalCargo(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -62,7 +62,7 @@ func TestProveedorNaturalCargo(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			Cargo:                             nil,
 		}
@@ -92,7 +92,7 @@ func TestProveedorNaturalCargo(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.Cargo)
@@ -150,7 +150,7 @@ func TestProveedorNaturalCargoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -180,7 +180,7 @@ func TestProveedorNaturalCargoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			Cargo:                             nil,
 		}
@@ -212,7 +212,7 @@ func TestProveedorNaturalCargoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.Cargo)
@@ -245,7 +245,7 @@ func TestProveedorNaturalMedicinaPrepagada(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -273,7 +273,7 @@ func TestProveedorNaturalMedicinaPrepagada(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			MedicinaPrepagada:                 nil,
 		}
@@ -303,7 +303,7 @@ func TestProveedorNaturalMedicinaPrepagada(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.MedicinaPrepagada)
@@ -361,7 +361,7 @@ func TestProveedorNaturalMedicinaPrepagadaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -391,7 +391,7 @@ func TestProveedorNaturalMedicinaPrepagadaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			MedicinaPrepagada:                 nil,
 		}
@@ -423,7 +423,7 @@ func TestProveedorNaturalMedicinaPrepagadaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.MedicinaPrepagada)
@@ -456,7 +456,7 @@ func TestProveedorNaturalValorUvtPrepagada(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -484,7 +484,7 @@ func TestProveedorNaturalValorUvtPrepagada(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			ValorUvtPrepagada:                 nil,
 		}
@@ -514,7 +514,7 @@ func TestProveedorNaturalValorUvtPrepagada(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.ValorUvtPrepagada)
@@ -572,7 +572,7 @@ func TestProveedorNaturalValorUvtPrepagadaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -602,7 +602,7 @@ func TestProveedorNaturalValorUvtPrepagadaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			ValorUvtPrepagada:                 nil,
 		}
@@ -634,7 +634,7 @@ func TestProveedorNaturalValorUvtPrepagadaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.ValorUvtPrepagada)
@@ -667,7 +667,7 @@ func TestProveedorNaturalInteresViviendaAfc(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -695,7 +695,7 @@ func TestProveedorNaturalInteresViviendaAfc(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			InteresViviendaAfc:                nil,
 		}
@@ -725,7 +725,7 @@ func TestProveedorNaturalInteresViviendaAfc(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.InteresViviendaAfc)
@@ -783,7 +783,7 @@ func TestProveedorNaturalInteresViviendaAfcUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -813,7 +813,7 @@ func TestProveedorNaturalInteresViviendaAfcUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			InteresViviendaAfc:                nil,
 		}
@@ -845,7 +845,7 @@ func TestProveedorNaturalInteresViviendaAfcUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.InteresViviendaAfc)
@@ -878,7 +878,7 @@ func TestProveedorNaturalDependienteHijoMejorEdad(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -906,7 +906,7 @@ func TestProveedorNaturalDependienteHijoMejorEdad(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			DependienteHijoMejorEdad:          nil,
 		}
@@ -936,7 +936,7 @@ func TestProveedorNaturalDependienteHijoMejorEdad(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.DependienteHijoMejorEdad)
@@ -994,7 +994,7 @@ func TestProveedorNaturalDependienteHijoMejorEdadUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -1024,7 +1024,7 @@ func TestProveedorNaturalDependienteHijoMejorEdadUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			DependienteHijoMejorEdad:          nil,
 		}
@@ -1056,7 +1056,7 @@ func TestProveedorNaturalDependienteHijoMejorEdadUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.DependienteHijoMejorEdad)
@@ -1089,7 +1089,7 @@ func TestProveedorNaturalDependienteHijoMenos23Estudiando(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -1117,7 +1117,7 @@ func TestProveedorNaturalDependienteHijoMenos23Estudiando(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			DependienteHijoMenos23Estudiando:  nil,
 		}
@@ -1147,7 +1147,7 @@ func TestProveedorNaturalDependienteHijoMenos23Estudiando(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.DependienteHijoMenos23Estudiando)
@@ -1205,7 +1205,7 @@ func TestProveedorNaturalDependienteHijoMenos23EstudiandoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -1235,7 +1235,7 @@ func TestProveedorNaturalDependienteHijoMenos23EstudiandoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			DependienteHijoMenos23Estudiando:  nil,
 		}
@@ -1267,7 +1267,7 @@ func TestProveedorNaturalDependienteHijoMenos23EstudiandoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.DependienteHijoMenos23Estudiando)
@@ -1300,7 +1300,7 @@ func TestProveedorNaturalDependienteHijoMas23Discapacitado(t *testing.T) {
 			ValorPensionVoluntaria:           helpers.Ptr(1.5),
 			ExperienciaLaboral:               helpers.Ptr(1),
 			ExperienciaProfesional:           helpers.Ptr(1),
-			UsuarioCreacionId:                1,
+			UsuarioCreacionId:                helpers.Ptr(1),
 			UsuarioModificacionId:            1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -1328,7 +1328,7 @@ func TestProveedorNaturalDependienteHijoMas23Discapacitado(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			DependienteHijoMas23Discapacitado: nil,
 		}
@@ -1358,7 +1358,7 @@ func TestProveedorNaturalDependienteHijoMas23Discapacitado(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.DependienteHijoMas23Discapacitado)
@@ -1416,7 +1416,7 @@ func TestProveedorNaturalDependienteHijoMas23DiscapacitadoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:           helpers.Ptr(1.5),
 			ExperienciaLaboral:               helpers.Ptr(1),
 			ExperienciaProfesional:           helpers.Ptr(1),
-			UsuarioCreacionId:                1,
+			UsuarioCreacionId:                helpers.Ptr(1),
 			UsuarioModificacionId:            1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -1446,7 +1446,7 @@ func TestProveedorNaturalDependienteHijoMas23DiscapacitadoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			DependienteHijoMas23Discapacitado: nil,
 		}
@@ -1478,7 +1478,7 @@ func TestProveedorNaturalDependienteHijoMas23DiscapacitadoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.DependienteHijoMas23Discapacitado)
@@ -1511,7 +1511,7 @@ func TestProveedorNaturalDependienteConyuge(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -1539,7 +1539,7 @@ func TestProveedorNaturalDependienteConyuge(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			DependienteConyuge:                nil,
 		}
@@ -1569,7 +1569,7 @@ func TestProveedorNaturalDependienteConyuge(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.DependienteConyuge)
@@ -1627,7 +1627,7 @@ func TestProveedorNaturalDependienteConyugeUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -1657,7 +1657,7 @@ func TestProveedorNaturalDependienteConyugeUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			DependienteConyuge:                nil,
 		}
@@ -1689,7 +1689,7 @@ func TestProveedorNaturalDependienteConyugeUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.DependienteConyuge)
@@ -1722,7 +1722,7 @@ func TestProveedorNaturalDependientePadreOHermano(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -1750,7 +1750,7 @@ func TestProveedorNaturalDependientePadreOHermano(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			DependientePadreOHermano:          nil,
 		}
@@ -1780,7 +1780,7 @@ func TestProveedorNaturalDependientePadreOHermano(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.DependientePadreOHermano)
@@ -1838,7 +1838,7 @@ func TestProveedorNaturalDependientePadreOHermanoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -1868,7 +1868,7 @@ func TestProveedorNaturalDependientePadreOHermanoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			DependientePadreOHermano:          nil,
 		}
@@ -1900,7 +1900,7 @@ func TestProveedorNaturalDependientePadreOHermanoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.DependientePadreOHermano)
@@ -1933,7 +1933,7 @@ func TestProveedorNaturalPensionado(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -1961,7 +1961,7 @@ func TestProveedorNaturalPensionado(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			Pensionado:                        nil,
 		}
@@ -1991,7 +1991,7 @@ func TestProveedorNaturalPensionado(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.Pensionado)
@@ -2049,7 +2049,7 @@ func TestProveedorNaturalPensionadoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -2079,7 +2079,7 @@ func TestProveedorNaturalPensionadoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			Pensionado:                        nil,
 		}
@@ -2111,7 +2111,7 @@ func TestProveedorNaturalPensionadoUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.Pensionado)
@@ -2144,7 +2144,7 @@ func TestProveedorNaturalValorAfc(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -2172,7 +2172,7 @@ func TestProveedorNaturalValorAfc(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			ValorAfc:                          nil,
 		}
@@ -2202,7 +2202,7 @@ func TestProveedorNaturalValorAfc(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.ValorAfc)
@@ -2260,7 +2260,7 @@ func TestProveedorNaturalValorAfcUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -2290,7 +2290,7 @@ func TestProveedorNaturalValorAfcUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			ValorAfc:                          nil,
 		}
@@ -2322,7 +2322,7 @@ func TestProveedorNaturalValorAfcUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.ValorAfc)
@@ -2355,7 +2355,7 @@ func TestProveedorNaturalResponsableIva(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -2383,7 +2383,7 @@ func TestProveedorNaturalResponsableIva(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			ResponsableIva:                    nil,
 		}
@@ -2413,7 +2413,7 @@ func TestProveedorNaturalResponsableIva(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.ResponsableIva)
@@ -2471,7 +2471,7 @@ func TestProveedorNaturalResponsableIvaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -2501,7 +2501,7 @@ func TestProveedorNaturalResponsableIvaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			ResponsableIva:                    nil,
 		}
@@ -2533,7 +2533,7 @@ func TestProveedorNaturalResponsableIvaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.ResponsableIva)
@@ -2566,7 +2566,7 @@ func TestProveedorNaturalResideColombia(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -2594,7 +2594,7 @@ func TestProveedorNaturalResideColombia(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			ResideColombia:                    nil,
 		}
@@ -2624,7 +2624,7 @@ func TestProveedorNaturalResideColombia(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.ResideColombia)
@@ -2682,7 +2682,7 @@ func TestProveedorNaturalResideColombiaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -2712,7 +2712,7 @@ func TestProveedorNaturalResideColombiaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			ResideColombia:                    nil,
 		}
@@ -2744,7 +2744,7 @@ func TestProveedorNaturalResideColombiaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.ResideColombia)
@@ -2777,7 +2777,7 @@ func TestProveedorNaturalPensionVoluntaria(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -2805,7 +2805,7 @@ func TestProveedorNaturalPensionVoluntaria(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			PensionVoluntaria:                 nil,
 		}
@@ -2835,7 +2835,7 @@ func TestProveedorNaturalPensionVoluntaria(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.PensionVoluntaria)
@@ -2893,7 +2893,7 @@ func TestProveedorNaturalPensionVoluntariaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -2923,7 +2923,7 @@ func TestProveedorNaturalPensionVoluntariaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			PensionVoluntaria:                 nil,
 		}
@@ -2955,7 +2955,7 @@ func TestProveedorNaturalPensionVoluntariaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.PensionVoluntaria)
@@ -2988,7 +2988,7 @@ func TestProveedorNaturalValorPensionVoluntaria(t *testing.T) {
 			PensionVoluntaria:                 helpers.Ptr(true),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -3016,7 +3016,7 @@ func TestProveedorNaturalValorPensionVoluntaria(t *testing.T) {
 			PensionVoluntaria:                 helpers.Ptr(true),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			ValorPensionVoluntaria:            nil,
 		}
@@ -3046,7 +3046,7 @@ func TestProveedorNaturalValorPensionVoluntaria(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.ValorPensionVoluntaria)
@@ -3104,7 +3104,7 @@ func TestProveedorNaturalValorPensionVoluntariaUpdate(t *testing.T) {
 			PensionVoluntaria:                 helpers.Ptr(true),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -3134,7 +3134,7 @@ func TestProveedorNaturalValorPensionVoluntariaUpdate(t *testing.T) {
 			PensionVoluntaria:                 helpers.Ptr(true),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			ValorPensionVoluntaria:            nil,
 		}
@@ -3166,7 +3166,7 @@ func TestProveedorNaturalValorPensionVoluntariaUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.ValorPensionVoluntaria)
@@ -3199,7 +3199,7 @@ func TestProveedorNaturalExperienciaLaboral(t *testing.T) {
 			PensionVoluntaria:                 helpers.Ptr(true),
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -3227,7 +3227,7 @@ func TestProveedorNaturalExperienciaLaboral(t *testing.T) {
 			PensionVoluntaria:                 helpers.Ptr(true),
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			ExperienciaLaboral:                nil,
 		}
@@ -3257,7 +3257,7 @@ func TestProveedorNaturalExperienciaLaboral(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.ExperienciaLaboral)
@@ -3315,7 +3315,7 @@ func TestProveedorNaturalExperienciaLaboralUpdate(t *testing.T) {
 			PensionVoluntaria:                 helpers.Ptr(true),
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -3345,7 +3345,7 @@ func TestProveedorNaturalExperienciaLaboralUpdate(t *testing.T) {
 			PensionVoluntaria:                 helpers.Ptr(true),
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			ExperienciaLaboral:                nil,
 		}
@@ -3377,7 +3377,7 @@ func TestProveedorNaturalExperienciaLaboralUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.ExperienciaLaboral)
@@ -3410,7 +3410,7 @@ func TestProveedorNaturalExperienciaProfesional(t *testing.T) {
 			PensionVoluntaria:                 helpers.Ptr(true),
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if _, err := models.AddProveedorNatural(m); err != nil {
@@ -3438,7 +3438,7 @@ func TestProveedorNaturalExperienciaProfesional(t *testing.T) {
 			PensionVoluntaria:                 helpers.Ptr(true),
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			ExperienciaProfesional:            nil,
 		}
@@ -3468,7 +3468,7 @@ func TestProveedorNaturalExperienciaProfesional(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.ExperienciaProfesional)
@@ -3526,7 +3526,7 @@ func TestProveedorNaturalExperienciaProfesionalUpdate(t *testing.T) {
 			PensionVoluntaria:                 helpers.Ptr(true),
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		if err := models.UpdateProveedorNaturalById(m); err != nil {
@@ -3556,7 +3556,7 @@ func TestProveedorNaturalExperienciaProfesionalUpdate(t *testing.T) {
 			PensionVoluntaria:                 helpers.Ptr(true),
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 			ExperienciaProfesional:            nil,
 		}
@@ -3588,7 +3588,7 @@ func TestProveedorNaturalExperienciaProfesionalUpdate(t *testing.T) {
 			ValorPensionVoluntaria:            helpers.Ptr(1.5),
 			ExperienciaLaboral:                helpers.Ptr(1),
 			ExperienciaProfesional:            helpers.Ptr(1),
-			UsuarioCreacionId:                 1,
+			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
 		}
 		esperado := helpers.Desreferenciar(m.ExperienciaProfesional)
@@ -3596,5 +3596,216 @@ func TestProveedorNaturalExperienciaProfesionalUpdate(t *testing.T) {
 			t.Fatal("No se pudo actualizar ProveedorNatural:", err)
 		}
 		helpers.VerificarColumnaEnviada(t, "experiencia_profesional", esperado)
+	})
+}
+
+// TestProveedorNaturalUsuarioCreacionId verifica el valor de usuario_creacion_id en el INSERT para
+// los tres casos del campo UsuarioCreacionId.
+func TestProveedorNaturalUsuarioCreacionId(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		m := &models.ProveedorNatural{
+			PaisNacimientoId:                  1,
+			Cargo:                             helpers.Ptr("Prueba"),
+			MedicinaPrepagada:                 helpers.Ptr(true),
+			ValorUvtPrepagada:                 helpers.Ptr(1.5),
+			InteresViviendaAfc:                helpers.Ptr(1.5),
+			DependienteHijoMejorEdad:          helpers.Ptr(true),
+			DependienteHijoMenos23Estudiando:  helpers.Ptr(true),
+			DependienteHijoMas23Discapacitado: helpers.Ptr(true),
+			DependienteConyuge:                helpers.Ptr(true),
+			DependientePadreOHermano:          helpers.Ptr(true),
+			Pensionado:                        helpers.Ptr(true),
+			ValorAfc:                          helpers.Ptr(1.5),
+			ResponsableIva:                    helpers.Ptr(true),
+			ResideColombia:                    helpers.Ptr(true),
+			PensionVoluntaria:                 helpers.Ptr(true),
+			ValorPensionVoluntaria:            helpers.Ptr(1.5),
+			ExperienciaLaboral:                helpers.Ptr(1),
+			ExperienciaProfesional:            helpers.Ptr(1),
+			UsuarioModificacionId:             1,
+		}
+		if _, err := models.AddProveedorNatural(m); err != nil {
+			t.Fatal("No se pudo agregar ProveedorNatural:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		m := &models.ProveedorNatural{
+			PaisNacimientoId:                  1,
+			Cargo:                             helpers.Ptr("Prueba"),
+			MedicinaPrepagada:                 helpers.Ptr(true),
+			ValorUvtPrepagada:                 helpers.Ptr(1.5),
+			InteresViviendaAfc:                helpers.Ptr(1.5),
+			DependienteHijoMejorEdad:          helpers.Ptr(true),
+			DependienteHijoMenos23Estudiando:  helpers.Ptr(true),
+			DependienteHijoMas23Discapacitado: helpers.Ptr(true),
+			DependienteConyuge:                helpers.Ptr(true),
+			DependientePadreOHermano:          helpers.Ptr(true),
+			Pensionado:                        helpers.Ptr(true),
+			ValorAfc:                          helpers.Ptr(1.5),
+			ResponsableIva:                    helpers.Ptr(true),
+			ResideColombia:                    helpers.Ptr(true),
+			PensionVoluntaria:                 helpers.Ptr(true),
+			ValorPensionVoluntaria:            helpers.Ptr(1.5),
+			ExperienciaLaboral:                helpers.Ptr(1),
+			ExperienciaProfesional:            helpers.Ptr(1),
+			UsuarioModificacionId:             1,
+			UsuarioCreacionId:                 nil,
+		}
+		if _, err := models.AddProveedorNatural(m); err != nil {
+			t.Fatal("No se pudo agregar ProveedorNatural:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		m := &models.ProveedorNatural{
+			PaisNacimientoId:                  1,
+			Cargo:                             helpers.Ptr("Prueba"),
+			MedicinaPrepagada:                 helpers.Ptr(true),
+			ValorUvtPrepagada:                 helpers.Ptr(1.5),
+			InteresViviendaAfc:                helpers.Ptr(1.5),
+			DependienteHijoMejorEdad:          helpers.Ptr(true),
+			DependienteHijoMenos23Estudiando:  helpers.Ptr(true),
+			DependienteHijoMas23Discapacitado: helpers.Ptr(true),
+			DependienteConyuge:                helpers.Ptr(true),
+			DependientePadreOHermano:          helpers.Ptr(true),
+			Pensionado:                        helpers.Ptr(true),
+			ValorAfc:                          helpers.Ptr(1.5),
+			ResponsableIva:                    helpers.Ptr(true),
+			ResideColombia:                    helpers.Ptr(true),
+			PensionVoluntaria:                 helpers.Ptr(true),
+			ValorPensionVoluntaria:            helpers.Ptr(1.5),
+			ExperienciaLaboral:                helpers.Ptr(1),
+			ExperienciaProfesional:            helpers.Ptr(1),
+			UsuarioCreacionId:                 helpers.Ptr(1),
+			UsuarioModificacionId:             1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if _, err := models.AddProveedorNatural(m); err != nil {
+			t.Fatal("No se pudo agregar ProveedorNatural:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+	})
+}
+
+// TestProveedorNaturalUsuarioCreacionIdGet verifica la lectura de usuario_creacion_id: NULL en la base
+// de datos llega como nil y un valor llega igual.
+func TestProveedorNaturalUsuarioCreacionIdGet(t *testing.T) {
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
+		v, err := models.GetProveedorNaturalById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar ProveedorNatural:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioCreacionId", nil, helpers.Desreferenciar(v.UsuarioCreacionId))
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		esperado := helpers.Desreferenciar(helpers.Ptr(1))
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": esperado})
+		v, err := models.GetProveedorNaturalById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar ProveedorNatural:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioCreacionId", esperado, helpers.Desreferenciar(v.UsuarioCreacionId))
+	})
+}
+
+// TestProveedorNaturalUsuarioCreacionIdUpdate verifica el valor de usuario_creacion_id en el UPDATE
+// para los tres casos del campo UsuarioCreacionId.
+func TestProveedorNaturalUsuarioCreacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.ProveedorNatural{
+			Id:                                1,
+			PaisNacimientoId:                  1,
+			Cargo:                             helpers.Ptr("Prueba"),
+			MedicinaPrepagada:                 helpers.Ptr(true),
+			ValorUvtPrepagada:                 helpers.Ptr(1.5),
+			InteresViviendaAfc:                helpers.Ptr(1.5),
+			DependienteHijoMejorEdad:          helpers.Ptr(true),
+			DependienteHijoMenos23Estudiando:  helpers.Ptr(true),
+			DependienteHijoMas23Discapacitado: helpers.Ptr(true),
+			DependienteConyuge:                helpers.Ptr(true),
+			DependientePadreOHermano:          helpers.Ptr(true),
+			Pensionado:                        helpers.Ptr(true),
+			ValorAfc:                          helpers.Ptr(1.5),
+			ResponsableIva:                    helpers.Ptr(true),
+			ResideColombia:                    helpers.Ptr(true),
+			PensionVoluntaria:                 helpers.Ptr(true),
+			ValorPensionVoluntaria:            helpers.Ptr(1.5),
+			ExperienciaLaboral:                helpers.Ptr(1),
+			ExperienciaProfesional:            helpers.Ptr(1),
+			UsuarioModificacionId:             1,
+		}
+		if err := models.UpdateProveedorNaturalById(m); err != nil {
+			t.Fatal("No se pudo actualizar ProveedorNatural:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.ProveedorNatural{
+			Id:                                1,
+			PaisNacimientoId:                  1,
+			Cargo:                             helpers.Ptr("Prueba"),
+			MedicinaPrepagada:                 helpers.Ptr(true),
+			ValorUvtPrepagada:                 helpers.Ptr(1.5),
+			InteresViviendaAfc:                helpers.Ptr(1.5),
+			DependienteHijoMejorEdad:          helpers.Ptr(true),
+			DependienteHijoMenos23Estudiando:  helpers.Ptr(true),
+			DependienteHijoMas23Discapacitado: helpers.Ptr(true),
+			DependienteConyuge:                helpers.Ptr(true),
+			DependientePadreOHermano:          helpers.Ptr(true),
+			Pensionado:                        helpers.Ptr(true),
+			ValorAfc:                          helpers.Ptr(1.5),
+			ResponsableIva:                    helpers.Ptr(true),
+			ResideColombia:                    helpers.Ptr(true),
+			PensionVoluntaria:                 helpers.Ptr(true),
+			ValorPensionVoluntaria:            helpers.Ptr(1.5),
+			ExperienciaLaboral:                helpers.Ptr(1),
+			ExperienciaProfesional:            helpers.Ptr(1),
+			UsuarioModificacionId:             1,
+			UsuarioCreacionId:                 nil,
+		}
+		if err := models.UpdateProveedorNaturalById(m); err != nil {
+			t.Fatal("No se pudo actualizar ProveedorNatural:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.ProveedorNatural{
+			Id:                                1,
+			PaisNacimientoId:                  1,
+			Cargo:                             helpers.Ptr("Prueba"),
+			MedicinaPrepagada:                 helpers.Ptr(true),
+			ValorUvtPrepagada:                 helpers.Ptr(1.5),
+			InteresViviendaAfc:                helpers.Ptr(1.5),
+			DependienteHijoMejorEdad:          helpers.Ptr(true),
+			DependienteHijoMenos23Estudiando:  helpers.Ptr(true),
+			DependienteHijoMas23Discapacitado: helpers.Ptr(true),
+			DependienteConyuge:                helpers.Ptr(true),
+			DependientePadreOHermano:          helpers.Ptr(true),
+			Pensionado:                        helpers.Ptr(true),
+			ValorAfc:                          helpers.Ptr(1.5),
+			ResponsableIva:                    helpers.Ptr(true),
+			ResideColombia:                    helpers.Ptr(true),
+			PensionVoluntaria:                 helpers.Ptr(true),
+			ValorPensionVoluntaria:            helpers.Ptr(1.5),
+			ExperienciaLaboral:                helpers.Ptr(1),
+			ExperienciaProfesional:            helpers.Ptr(1),
+			UsuarioCreacionId:                 helpers.Ptr(1),
+			UsuarioModificacionId:             1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if err := models.UpdateProveedorNaturalById(m); err != nil {
+			t.Fatal("No se pudo actualizar ProveedorNatural:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
 	})
 }

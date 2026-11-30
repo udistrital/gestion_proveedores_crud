@@ -32,7 +32,7 @@ func ejemploProveedorJuridico() *models.ProveedorJuridico {
 		AgenteRetenedor:       true,
 		ResponsableIca:        true,
 		ResponsableIva:        true,
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -48,10 +48,12 @@ func TestPostProveedorJuridicoOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "CiudadOrigenId")
 	delete(cuerpo, "PaisOrigenId")
 	delete(cuerpo, "CodigoPostal")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPostOpcionales(t, rutaProveedorJuridico, cuerpo, []helpers.CampoOpcional{
 		{Campo: "CiudadOrigenId", Columna: "ciudad_origen_id", Valor: nil},
 		{Campo: "PaisOrigenId", Columna: "pais_origen_id", Valor: nil},
 		{Campo: "CodigoPostal", Columna: "codigo_postal", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -61,10 +63,12 @@ func TestPostProveedorJuridicoOpcionalesNull(t *testing.T) {
 	cuerpo["CiudadOrigenId"] = nil
 	cuerpo["PaisOrigenId"] = nil
 	cuerpo["CodigoPostal"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaProveedorJuridico, cuerpo, []helpers.CampoOpcional{
 		{Campo: "CiudadOrigenId", Columna: "ciudad_origen_id", Valor: nil},
 		{Campo: "PaisOrigenId", Columna: "pais_origen_id", Valor: nil},
 		{Campo: "CodigoPostal", Columna: "codigo_postal", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -75,6 +79,7 @@ func TestPostProveedorJuridicoOpcionalesConValor(t *testing.T) {
 		{Campo: "CiudadOrigenId", Columna: "ciudad_origen_id", Valor: helpers.Desreferenciar(ejemplo.CiudadOrigenId)},
 		{Campo: "PaisOrigenId", Columna: "pais_origen_id", Valor: helpers.Desreferenciar(ejemplo.PaisOrigenId)},
 		{Campo: "CodigoPostal", Columna: "codigo_postal", Valor: helpers.Desreferenciar(ejemplo.CodigoPostal)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
 
@@ -84,6 +89,7 @@ func TestGetProveedorJuridicoOpcionalesNull(t *testing.T) {
 		{Campo: "CiudadOrigenId", Columna: "ciudad_origen_id", Valor: nil},
 		{Campo: "PaisOrigenId", Columna: "pais_origen_id", Valor: nil},
 		{Campo: "CodigoPostal", Columna: "codigo_postal", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -94,8 +100,11 @@ func TestGetProveedorJuridicoOpcionalesConValor(t *testing.T) {
 		{Campo: "CiudadOrigenId", Columna: "ciudad_origen_id", Valor: helpers.Desreferenciar(ejemplo.CiudadOrigenId)},
 		{Campo: "PaisOrigenId", Columna: "pais_origen_id", Valor: helpers.Desreferenciar(ejemplo.PaisOrigenId)},
 		{Campo: "CodigoPostal", Columna: "codigo_postal", Valor: helpers.Desreferenciar(ejemplo.CodigoPostal)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
+
+// Las pruebas de PUT cubren los campos escalares opcionales.
 
 // TestPutProveedorJuridicoOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
 func TestPutProveedorJuridicoOpcionalesOmitidos(t *testing.T) {
@@ -103,10 +112,12 @@ func TestPutProveedorJuridicoOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "CiudadOrigenId")
 	delete(cuerpo, "PaisOrigenId")
 	delete(cuerpo, "CodigoPostal")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaProveedorJuridico, cuerpo, []helpers.CampoOpcional{
 		{Campo: "CiudadOrigenId", Columna: "ciudad_origen_id", Valor: nil},
 		{Campo: "PaisOrigenId", Columna: "pais_origen_id", Valor: nil},
 		{Campo: "CodigoPostal", Columna: "codigo_postal", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -116,10 +127,12 @@ func TestPutProveedorJuridicoOpcionalesNull(t *testing.T) {
 	cuerpo["CiudadOrigenId"] = nil
 	cuerpo["PaisOrigenId"] = nil
 	cuerpo["CodigoPostal"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaProveedorJuridico, cuerpo, []helpers.CampoOpcional{
 		{Campo: "CiudadOrigenId", Columna: "ciudad_origen_id", Valor: nil},
 		{Campo: "PaisOrigenId", Columna: "pais_origen_id", Valor: nil},
 		{Campo: "CodigoPostal", Columna: "codigo_postal", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -130,5 +143,6 @@ func TestPutProveedorJuridicoOpcionalesConValor(t *testing.T) {
 		{Campo: "CiudadOrigenId", Columna: "ciudad_origen_id", Valor: helpers.Desreferenciar(ejemplo.CiudadOrigenId)},
 		{Campo: "PaisOrigenId", Columna: "pais_origen_id", Valor: helpers.Desreferenciar(ejemplo.PaisOrigenId)},
 		{Campo: "CodigoPostal", Columna: "codigo_postal", Valor: helpers.Desreferenciar(ejemplo.CodigoPostal)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }

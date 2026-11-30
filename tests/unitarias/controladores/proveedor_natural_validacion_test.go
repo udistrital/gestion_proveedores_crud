@@ -39,7 +39,7 @@ func cuerpoValidacionProveedorNatural(t *testing.T) map[string]interface{} {
 		ValorPensionVoluntaria:            helpers.Ptr(1.5),
 		ExperienciaLaboral:                helpers.Ptr(1),
 		ExperienciaProfesional:            helpers.Ptr(1),
-		UsuarioCreacionId:                 1,
+		UsuarioCreacionId:                 helpers.Ptr(1),
 		UsuarioModificacionId:             1,
 	})
 }

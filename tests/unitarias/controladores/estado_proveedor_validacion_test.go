@@ -23,7 +23,7 @@ func cuerpoValidacionEstadoProveedor(t *testing.T) map[string]interface{} {
 		EstadoId:              helpers.Ptr(1),
 		ProveedorId:           &models.Proveedor{Id: 1},
 		Observacion:           helpers.Ptr("Prueba"),
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	})
 }

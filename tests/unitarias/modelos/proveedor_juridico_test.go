@@ -29,7 +29,7 @@ func TestProveedorJuridicoCiudadOrigenId(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if _, err := models.AddProveedorJuridico(m); err != nil {
@@ -52,7 +52,7 @@ func TestProveedorJuridicoCiudadOrigenId(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			CiudadOrigenId:        nil,
 		}
@@ -77,7 +77,7 @@ func TestProveedorJuridicoCiudadOrigenId(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.CiudadOrigenId)
@@ -130,7 +130,7 @@ func TestProveedorJuridicoCiudadOrigenIdUpdate(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if err := models.UpdateProveedorJuridicoById(m); err != nil {
@@ -155,7 +155,7 @@ func TestProveedorJuridicoCiudadOrigenIdUpdate(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			CiudadOrigenId:        nil,
 		}
@@ -182,7 +182,7 @@ func TestProveedorJuridicoCiudadOrigenIdUpdate(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.CiudadOrigenId)
@@ -210,7 +210,7 @@ func TestProveedorJuridicoPaisOrigenId(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if _, err := models.AddProveedorJuridico(m); err != nil {
@@ -233,7 +233,7 @@ func TestProveedorJuridicoPaisOrigenId(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			PaisOrigenId:          nil,
 		}
@@ -258,7 +258,7 @@ func TestProveedorJuridicoPaisOrigenId(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.PaisOrigenId)
@@ -311,7 +311,7 @@ func TestProveedorJuridicoPaisOrigenIdUpdate(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if err := models.UpdateProveedorJuridicoById(m); err != nil {
@@ -336,7 +336,7 @@ func TestProveedorJuridicoPaisOrigenIdUpdate(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			PaisOrigenId:          nil,
 		}
@@ -363,7 +363,7 @@ func TestProveedorJuridicoPaisOrigenIdUpdate(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.PaisOrigenId)
@@ -391,7 +391,7 @@ func TestProveedorJuridicoCodigoPostal(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if _, err := models.AddProveedorJuridico(m); err != nil {
@@ -414,7 +414,7 @@ func TestProveedorJuridicoCodigoPostal(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			CodigoPostal:          nil,
 		}
@@ -439,7 +439,7 @@ func TestProveedorJuridicoCodigoPostal(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.CodigoPostal)
@@ -492,7 +492,7 @@ func TestProveedorJuridicoCodigoPostalUpdate(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		if err := models.UpdateProveedorJuridicoById(m); err != nil {
@@ -517,7 +517,7 @@ func TestProveedorJuridicoCodigoPostalUpdate(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			CodigoPostal:          nil,
 		}
@@ -544,7 +544,7 @@ func TestProveedorJuridicoCodigoPostalUpdate(t *testing.T) {
 			AgenteRetenedor:       true,
 			ResponsableIca:        true,
 			ResponsableIva:        true,
-			UsuarioCreacionId:     1,
+			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
 		esperado := helpers.Desreferenciar(m.CodigoPostal)
@@ -552,5 +552,186 @@ func TestProveedorJuridicoCodigoPostalUpdate(t *testing.T) {
 			t.Fatal("No se pudo actualizar ProveedorJuridico:", err)
 		}
 		helpers.VerificarColumnaEnviada(t, "codigo_postal", esperado)
+	})
+}
+
+// TestProveedorJuridicoUsuarioCreacionId verifica el valor de usuario_creacion_id en el INSERT para
+// los tres casos del campo UsuarioCreacionId.
+func TestProveedorJuridicoUsuarioCreacionId(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		m := &models.ProveedorJuridico{
+			ProcedenciaEmpresaId:  1,
+			CiudadOrigenId:        helpers.Ptr(1),
+			PaisOrigenId:          helpers.Ptr(1),
+			CodigoPostal:          helpers.Ptr("Prueba"),
+			TipoConformacionId:    1,
+			ExclusividadProducto:  true,
+			RegimenContributivo:   1,
+			Pyme:                  true,
+			RegistroMercantil:     true,
+			SujetoRetencion:       true,
+			AgenteRetenedor:       true,
+			ResponsableIca:        true,
+			ResponsableIva:        true,
+			UsuarioModificacionId: 1,
+		}
+		if _, err := models.AddProveedorJuridico(m); err != nil {
+			t.Fatal("No se pudo agregar ProveedorJuridico:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		m := &models.ProveedorJuridico{
+			ProcedenciaEmpresaId:  1,
+			CiudadOrigenId:        helpers.Ptr(1),
+			PaisOrigenId:          helpers.Ptr(1),
+			CodigoPostal:          helpers.Ptr("Prueba"),
+			TipoConformacionId:    1,
+			ExclusividadProducto:  true,
+			RegimenContributivo:   1,
+			Pyme:                  true,
+			RegistroMercantil:     true,
+			SujetoRetencion:       true,
+			AgenteRetenedor:       true,
+			ResponsableIca:        true,
+			ResponsableIva:        true,
+			UsuarioModificacionId: 1,
+			UsuarioCreacionId:     nil,
+		}
+		if _, err := models.AddProveedorJuridico(m); err != nil {
+			t.Fatal("No se pudo agregar ProveedorJuridico:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		m := &models.ProveedorJuridico{
+			ProcedenciaEmpresaId:  1,
+			CiudadOrigenId:        helpers.Ptr(1),
+			PaisOrigenId:          helpers.Ptr(1),
+			CodigoPostal:          helpers.Ptr("Prueba"),
+			TipoConformacionId:    1,
+			ExclusividadProducto:  true,
+			RegimenContributivo:   1,
+			Pyme:                  true,
+			RegistroMercantil:     true,
+			SujetoRetencion:       true,
+			AgenteRetenedor:       true,
+			ResponsableIca:        true,
+			ResponsableIva:        true,
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: 1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if _, err := models.AddProveedorJuridico(m); err != nil {
+			t.Fatal("No se pudo agregar ProveedorJuridico:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+	})
+}
+
+// TestProveedorJuridicoUsuarioCreacionIdGet verifica la lectura de usuario_creacion_id: NULL en la base
+// de datos llega como nil y un valor llega igual.
+func TestProveedorJuridicoUsuarioCreacionIdGet(t *testing.T) {
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
+		v, err := models.GetProveedorJuridicoById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar ProveedorJuridico:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioCreacionId", nil, helpers.Desreferenciar(v.UsuarioCreacionId))
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		esperado := helpers.Desreferenciar(helpers.Ptr(1))
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": esperado})
+		v, err := models.GetProveedorJuridicoById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar ProveedorJuridico:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioCreacionId", esperado, helpers.Desreferenciar(v.UsuarioCreacionId))
+	})
+}
+
+// TestProveedorJuridicoUsuarioCreacionIdUpdate verifica el valor de usuario_creacion_id en el UPDATE
+// para los tres casos del campo UsuarioCreacionId.
+func TestProveedorJuridicoUsuarioCreacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.ProveedorJuridico{
+			Id:                    1,
+			ProcedenciaEmpresaId:  1,
+			CiudadOrigenId:        helpers.Ptr(1),
+			PaisOrigenId:          helpers.Ptr(1),
+			CodigoPostal:          helpers.Ptr("Prueba"),
+			TipoConformacionId:    1,
+			ExclusividadProducto:  true,
+			RegimenContributivo:   1,
+			Pyme:                  true,
+			RegistroMercantil:     true,
+			SujetoRetencion:       true,
+			AgenteRetenedor:       true,
+			ResponsableIca:        true,
+			ResponsableIva:        true,
+			UsuarioModificacionId: 1,
+		}
+		if err := models.UpdateProveedorJuridicoById(m); err != nil {
+			t.Fatal("No se pudo actualizar ProveedorJuridico:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.ProveedorJuridico{
+			Id:                    1,
+			ProcedenciaEmpresaId:  1,
+			CiudadOrigenId:        helpers.Ptr(1),
+			PaisOrigenId:          helpers.Ptr(1),
+			CodigoPostal:          helpers.Ptr("Prueba"),
+			TipoConformacionId:    1,
+			ExclusividadProducto:  true,
+			RegimenContributivo:   1,
+			Pyme:                  true,
+			RegistroMercantil:     true,
+			SujetoRetencion:       true,
+			AgenteRetenedor:       true,
+			ResponsableIca:        true,
+			ResponsableIva:        true,
+			UsuarioModificacionId: 1,
+			UsuarioCreacionId:     nil,
+		}
+		if err := models.UpdateProveedorJuridicoById(m); err != nil {
+			t.Fatal("No se pudo actualizar ProveedorJuridico:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.ProveedorJuridico{
+			Id:                    1,
+			ProcedenciaEmpresaId:  1,
+			CiudadOrigenId:        helpers.Ptr(1),
+			PaisOrigenId:          helpers.Ptr(1),
+			CodigoPostal:          helpers.Ptr("Prueba"),
+			TipoConformacionId:    1,
+			ExclusividadProducto:  true,
+			RegimenContributivo:   1,
+			Pyme:                  true,
+			RegistroMercantil:     true,
+			SujetoRetencion:       true,
+			AgenteRetenedor:       true,
+			ResponsableIca:        true,
+			ResponsableIva:        true,
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: 1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if err := models.UpdateProveedorJuridicoById(m); err != nil {
+			t.Fatal("No se pudo actualizar ProveedorJuridico:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
 	})
 }

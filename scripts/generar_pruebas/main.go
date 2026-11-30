@@ -73,36 +73,38 @@ type tablaSQL struct {
 
 // Campo describe un campo de un modelo.
 type Campo struct {
-	Nombre    string
-	Tipo      string // string, int, float64, bool, time.Time o el modelo relacionado
-	Columna   string
-	Relacion  string // modelo relacionado cuando es rel(fk)
-	Nulo      bool   // etiqueta orm null
-	UUID      bool   // etiqueta orm type(uuid)
-	Ejemplo   string // literal Go del valor de ejemplo
-	Requerido bool   // llave foránea obligatoria
-	Puntero   bool   // escalar declarado como puntero (campo opcional no-FK)
-	Externo   string // literal de ejemplo para paquetes de prueba fuera de helpers; referencias a otros modelos usan Id 1
+	Nombre       string
+	Tipo         string // string, int, float64, bool, time.Time o el modelo relacionado
+	Columna      string
+	Relacion     string // modelo relacionado cuando es rel(fk)
+	Nulo         bool   // etiqueta orm null
+	UUID         bool   // etiqueta orm type(uuid)
+	Ejemplo      string // literal Go del valor de ejemplo
+	Requerido    bool   // llave foránea obligatoria
+	Puntero      bool   // escalar declarado como puntero (campo opcional no-FK)
+	Actualizable bool   // Update<Modelo>ById incluye el campo por defecto
+	Externo      string // literal de ejemplo para paquetes de prueba fuera de helpers; referencias a otros modelos usan Id 1
 }
 
 // Entidad describe un modelo, su tabla y su controlador.
 type Entidad struct {
-	Nombre        string
-	Tabla         string
-	Ruta          string
-	Archivo       string // nombre del archivo del controlador sin .go
-	Campos        []Campo
-	IdCompartido  string // modelo cuyo Id comparte (relación 1:1), si aplica
-	IdRequerido   bool   // el Id se envía en el cuerpo porque no se autogenera o es una FK
-	CampoPut      Campo  // campo que se modifica en la prueba de PUT
-	ValorPut      string // literal Go del nuevo valor
-	Relaciones    []Campo
-	RelacionesReq []Campo
-	RelacionesOpc []Campo
-	EscalaresOpc  []Campo // escalares puntero (opcionales no-FK) con Ejemplo ya envuelto en Ptr
-	EscalaresReq  []Campo // escalares no-FK cuya columna es NOT NULL en el SQL (obligatorios)
-	CerosReq      bool    // algún escalar obligatorio es numérico o booleano (admite 0 o false)
-	Fechas        []Campo // campos date (models.Fecha): solo el día en el JSON
+	Nombre          string
+	Tabla           string
+	Ruta            string
+	Archivo         string // nombre del archivo del controlador sin .go
+	Campos          []Campo
+	IdCompartido    string // modelo cuyo Id comparte (relación 1:1), si aplica
+	IdRequerido     bool   // el Id se envía en el cuerpo porque no se autogenera o es una FK
+	CampoPut        Campo  // campo que se modifica en la prueba de PUT
+	ValorPut        string // literal Go del nuevo valor
+	Relaciones      []Campo
+	RelacionesReq   []Campo
+	RelacionesOpc   []Campo
+	EscalaresOpc    []Campo // escalares puntero (opcionales no-FK) con Ejemplo ya envuelto en Ptr
+	EscalaresOpcPut []Campo // escalares opcionales que el controlador PUT actualiza
+	EscalaresReq    []Campo // escalares no-FK cuya columna es NOT NULL en el SQL (obligatorios)
+	CerosReq        bool    // algún escalar obligatorio es numérico o booleano (admite 0 o false)
+	Fechas          []Campo // campos date (models.Fecha): solo el día en el JSON
 }
 
 func main() {
@@ -339,7 +341,9 @@ func completar(e *Entidad, t *tablaSQL, porTabla map[string]*Entidad) {
 		if c.Puntero && c.Ejemplo != "" {
 			c.Externo = "helpers.Ptr(" + c.Ejemplo + ")"
 			c.Ejemplo = "Ptr(" + c.Ejemplo + ")"
+			c.Actualizable = true
 			e.EscalaresOpc = append(e.EscalaresOpc, *c)
+			e.EscalaresOpcPut = append(e.EscalaresOpcPut, *c)
 		}
 		if base == "Fecha" {
 			e.Fechas = append(e.Fechas, *c)
@@ -353,7 +357,7 @@ func completar(e *Entidad, t *tablaSQL, porTabla map[string]*Entidad) {
 		}
 	}
 	// Campo para la prueba de PUT: primer texto editable o, si no hay, primer entero
-	// (usuario_creacion_id no se modifica en PUT y usuario_modificacion_id es el último recurso)
+	// (usuario_modificacion_id es el último recurso)
 	for _, tipo := range []string{"string", "int"} {
 		for _, c := range e.Campos {
 			if e.CampoPut.Nombre == "" && c.Tipo == tipo && c.Ejemplo != "" && c.Relacion == "" && !c.UUID && c.Nombre != "UsuarioModificacionId" && c.Nombre != "UsuarioCreacionId" {
