@@ -10,9 +10,15 @@ import (
 )
 
 type Documento struct {
-	Id                    int        `orm:"column(id);pk;auto"`
-	TipoDocumentoId       int        `orm:"column(tipo_documento_id)"`
+	Id              int `orm:"column(id);pk;auto"`
+	TipoDocumentoId int `orm:"column(tipo_documento_id)"`
+	// TipoSoporte identifica el soporte lógico: RUT, RUP o DECLARACION_RENTA.
+	TipoSoporte           string     `orm:"column(tipo_soporte)"`
+	NuxeoId               *int       `orm:"column(nuxeo_id);null"`
 	Enlace                string     `orm:"column(enlace);type(uuid)"`
+	Nombre                string     `orm:"column(nombre);null"`
+	Descripcion           string     `orm:"column(descripcion);null"`
+	Tamano                *int64     `orm:"column(tamano);null"`
 	ProveedorId           *Proveedor `orm:"column(proveedor_id);rel(fk)"`
 	Activo                bool       `orm:"column(activo)"`
 	FechaCreacion         time.Time  `orm:"column(fecha_creacion);type(timestamp without time zone)"`
@@ -108,7 +114,8 @@ func UpdateDocumentoById(m *Documento) (err error) {
 	// ascertain id exists in the database
 	if err = o.Read(&v); err == nil {
 		var num int64
-		if num, err = o.Update(m, "TipoDocumentoId", "Enlace", "ProveedorId", "Activo", "FechaModificacion",
+		if num, err = o.Update(m, "TipoDocumentoId", "TipoSoporte", "NuxeoId", "Enlace", "Nombre",
+			"Descripcion", "Tamano", "ProveedorId", "Activo", "FechaModificacion",
 			"UsuarioModificacionId", "UsuarioCreacionId"); err == nil {
 			fmt.Println("Number of records updated in database:", num)
 		}
