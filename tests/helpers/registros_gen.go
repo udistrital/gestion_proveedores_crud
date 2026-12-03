@@ -20,6 +20,7 @@ func NuevoActividadEconomicaProveedor(t *testing.T) *models.ActividadEconomicaPr
 	return &models.ActividadEconomicaProveedor{
 		ProveedorId:           &models.Proveedor{Id: CrearProveedor(t).Id},
 		ActividadEconomicaId:  1,
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -40,12 +41,13 @@ func CrearActividadEconomicaProveedor(t *testing.T) *models.ActividadEconomicaPr
 func NuevoContacto(t *testing.T) *models.Contacto {
 	t.Helper()
 	return &models.Contacto{
-		NombreContacto:        "Prueba",
+		NombreContacto:        Ptr("Prueba"),
 		ValorEspecifico:       "Prueba",
 		ProveedorId:           &models.Proveedor{Id: CrearProveedor(t).Id},
 		TipoCanalContactoId:   1,
 		Proposito:             "Prueba",
-		Extension:             "Prueba",
+		Extension:             Ptr("Prueba"),
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -70,8 +72,9 @@ func NuevoCuentaBancaria(t *testing.T) *models.CuentaBancaria {
 		NumeroCuenta:           "Prueba",
 		EntidadBancariaId:      1,
 		ContactoId:             &models.Contacto{Id: CrearContacto(t).Id},
-		MontoCapitalAutorizado: 1.5,
+		MontoCapitalAutorizado: Ptr(1.5),
 		ProveedorId:            &models.Proveedor{Id: CrearProveedor(t).Id},
+		UsuarioCreacionId:      Ptr(1),
 		UsuarioModificacionId:  1,
 	}
 }
@@ -95,6 +98,7 @@ func NuevoDocumento(t *testing.T) *models.Documento {
 		TipoDocumentoId:       1,
 		Enlace:                "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 		ProveedorId:           &models.Proveedor{Id: CrearProveedor(t).Id},
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -115,9 +119,10 @@ func CrearDocumento(t *testing.T) *models.Documento {
 func NuevoEstadoProveedor(t *testing.T) *models.EstadoProveedor {
 	t.Helper()
 	return &models.EstadoProveedor{
-		EstadoId:              1,
+		EstadoId:              Ptr(1),
 		ProveedorId:           &models.Proveedor{Id: CrearProveedor(t).Id},
-		Observacion:           "Prueba",
+		Observacion:           Ptr("Prueba"),
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -140,6 +145,7 @@ func NuevoPerfilProveedor(t *testing.T) *models.PerfilProveedor {
 	return &models.PerfilProveedor{
 		PerfilId:              1,
 		ProveedorId:           &models.Proveedor{Id: CrearProveedor(t).Id},
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -160,9 +166,10 @@ func CrearPerfilProveedor(t *testing.T) *models.PerfilProveedor {
 func NuevoPersonaJuridicaTipoEntidad(t *testing.T) *models.PersonaJuridicaTipoEntidad {
 	t.Helper()
 	return &models.PersonaJuridicaTipoEntidad{
-		NombrePerfilEntidad:   "Prueba",
+		NombrePerfilEntidad:   Ptr("Prueba"),
 		TipoEntidadId:         1,
 		PersonaJuridicaId:     &models.ProveedorJuridico{Id: CrearProveedorJuridico(t).Id},
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -184,9 +191,10 @@ func NuevoProveedor(t *testing.T) *models.Proveedor {
 	t.Helper()
 	return &models.Proveedor{
 		TipoProveedor:         1,
-		DescripcionPortafolio: "Prueba",
-		Consentimiento:        true,
-		TerceroId:             1,
+		DescripcionPortafolio: Ptr("Prueba"),
+		Consentimiento:        Ptr(true),
+		TerceroId:             Ptr(1),
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -209,9 +217,9 @@ func NuevoProveedorJuridico(t *testing.T) *models.ProveedorJuridico {
 	return &models.ProveedorJuridico{
 		Id:                    CrearProveedor(t).Id, // relación 1:1: comparte el Id de Proveedor
 		ProcedenciaEmpresaId:  1,
-		CiudadOrigenId:        1,
-		PaisOrigenId:          1,
-		CodigoPostal:          "Prueba",
+		CiudadOrigenId:        Ptr(1),
+		PaisOrigenId:          Ptr(1),
+		CodigoPostal:          Ptr("Prueba"),
 		TipoConformacionId:    1,
 		ExclusividadProducto:  true,
 		RegimenContributivo:   1,
@@ -221,6 +229,7 @@ func NuevoProveedorJuridico(t *testing.T) *models.ProveedorJuridico {
 		AgenteRetenedor:       true,
 		ResponsableIca:        true,
 		ResponsableIva:        true,
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -243,23 +252,24 @@ func NuevoProveedorNatural(t *testing.T) *models.ProveedorNatural {
 	return &models.ProveedorNatural{
 		Id:                                CrearProveedor(t).Id, // relación 1:1: comparte el Id de Proveedor
 		PaisNacimientoId:                  1,
-		Cargo:                             "Prueba",
-		MedicinaPrepagada:                 true,
-		ValorUvtPrepagada:                 1.5,
-		InteresViviendaAfc:                1.5,
-		DependienteHijoMejorEdad:          true,
-		DependienteHijoMenos23Estudiando:  true,
-		DependienteHijoMas23Discapacitado: true,
-		DependienteConyuge:                true,
-		DependientePadreOHermano:          true,
-		Pensionado:                        true,
-		ValorAfc:                          1.5,
-		ResponsableIva:                    true,
-		ResideColombia:                    true,
-		PensionVoluntaria:                 true,
-		ValorPensionVoluntaria:            1.5,
-		ExperienciaLaboral:                1,
-		ExperienciaProfesional:            1,
+		Cargo:                             Ptr("Prueba"),
+		MedicinaPrepagada:                 Ptr(true),
+		ValorUvtPrepagada:                 Ptr(1.5),
+		InteresViviendaAfc:                Ptr(1.5),
+		DependienteHijoMejorEdad:          Ptr(true),
+		DependienteHijoMenos23Estudiando:  Ptr(true),
+		DependienteHijoMas23Discapacitado: Ptr(true),
+		DependienteConyuge:                Ptr(true),
+		DependientePadreOHermano:          Ptr(true),
+		Pensionado:                        Ptr(true),
+		ValorAfc:                          Ptr(1.5),
+		ResponsableIva:                    Ptr(true),
+		ResideColombia:                    Ptr(true),
+		PensionVoluntaria:                 Ptr(true),
+		ValorPensionVoluntaria:            Ptr(1.5),
+		ExperienciaLaboral:                Ptr(1),
+		ExperienciaProfesional:            Ptr(1),
+		UsuarioCreacionId:                 Ptr(1),
 		UsuarioModificacionId:             1,
 	}
 }
@@ -282,6 +292,7 @@ func NuevoRepresentacion(t *testing.T) *models.Representacion {
 	return &models.Representacion{
 		ProveedorId:           &models.Proveedor{Id: CrearProveedor(t).Id},
 		RepresentanteId:       1,
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -306,6 +317,7 @@ func NuevoTituloProveedorNatural(t *testing.T) *models.TituloProveedorNatural {
 		NucleoBasicoConocimientoSniesId: 1,
 		ProveedorId:                     &models.Proveedor{Id: CrearProveedor(t).Id},
 		PerfilId:                        1,
+		UsuarioCreacionId:               Ptr(1),
 		UsuarioModificacionId:           1,
 	}
 }

@@ -1,7 +1,6 @@
 package models
 
 import (
-	"errors"
 	"fmt"
 	"reflect"
 	"strings"
@@ -18,6 +17,7 @@ type TituloProveedorNatural struct {
 	PerfilId                        int        `orm:"column(perfil_id)"`
 	Activo                          bool       `orm:"column(activo)"`
 	FechaCreacion                   time.Time  `orm:"column(fecha_creacion);type(timestamp without time zone)"`
+	UsuarioCreacionId               *int       `orm:"column(usuario_creacion_id);null"`
 	FechaModificacion               time.Time  `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`
 	UsuarioModificacionId           int        `orm:"column(usuario_modificacion_id);null"`
 }
@@ -67,51 +67,19 @@ func GetAllTituloProveedorNatural(query map[string]string, fields []string, sort
 			qs = qs.Filter(k, v)
 		}
 	}
-	// order by:
-	var sortFields []string
-	if len(sortby) != 0 {
-		if len(sortby) == len(order) {
-			// 1) for each sort field, there is an associated order
-			for i, v := range sortby {
-				orderby := ""
-				if order[i] == "desc" {
-					orderby = "-" + v
-				} else if order[i] == "asc" {
-					orderby = v
-				} else {
-					return nil, 0, errors.New("Error: Invalid order. Must be either [asc|desc]")
-				}
-				sortFields = append(sortFields, orderby)
-			}
-			qs = qs.OrderBy(sortFields...)
-		} else if len(sortby) != len(order) && len(order) == 1 {
-			// 2) there is exactly one order, all the sorted fields will be sorted by this order
-			for _, v := range sortby {
-				orderby := ""
-				if order[0] == "desc" {
-					orderby = "-" + v
-				} else if order[0] == "asc" {
-					orderby = v
-				} else {
-					return nil, 0, errors.New("Error: Invalid order. Must be either [asc|desc]")
-				}
-				sortFields = append(sortFields, orderby)
-			}
-		} else if len(sortby) != len(order) && len(order) != 1 {
-			return nil, 0, errors.New("Error: 'sortby', 'order' sizes mismatch or 'order' size is not 1")
-		}
-	} else {
-		if len(order) != 0 {
-			return nil, 0, errors.New("Error: unused 'order' fields")
-		}
+	// order by: sortby sin order se ordena ascendente; los campos inválidos y el order
+	// incorrecto se rechazan con ErrSortInvalido antes de consultar la base de datos
+	sortFields, err := construirOrden(reflect.TypeOf(TituloProveedorNatural{}), sortby, order)
+	if err != nil {
+		return nil, 0, err
 	}
 
-	var l []TituloProveedorNatural
-	qs = qs.OrderBy(sortFields...)
 	total, err = qs.Count()
 	if err != nil {
 		return nil, 0, err
 	}
+	var l []TituloProveedorNatural
+	qs = qs.OrderBy(sortFields...)
 	if _, err = qs.Limit(limit, offset).All(&l, fields...); err == nil {
 		if len(fields) == 0 {
 			for _, v := range l {
@@ -142,7 +110,7 @@ func UpdateTituloProveedorNaturalById(m *TituloProveedorNatural) (err error) {
 	if err = o.Read(&v); err == nil {
 		var num int64
 		if num, err = o.Update(m, "TituloObtenido", "NucleoBasicoConocimientoSniesId", "ProveedorId", "PerfilId",
-			"Activo", "FechaModificacion", "UsuarioModificacionId"); err == nil {
+			"Activo", "FechaModificacion", "UsuarioModificacionId", "UsuarioCreacionId"); err == nil {
 			fmt.Println("Number of records updated in database:", num)
 		}
 	}

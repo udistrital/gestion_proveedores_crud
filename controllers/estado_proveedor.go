@@ -2,6 +2,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"errors"
 	"strconv"
 	"strings"
 
@@ -46,6 +47,7 @@ func (c *EstadoProveedorController) Post() {
 			c.Data["json"] = map[string]interface{}{"Success": true, "Status": "201", "Message": "Registration successful", "Data": v}
 		} else {
 			beeLogger.Log.Error(err.Error())
+			abortarSiBaseNoDisponible(&c.Controller, "POST", err)
 			c.Data["message"] = "Error service POST: The request contains an incorrect data type or an invalid parameter"
 			c.Abort("400")
 		}
@@ -66,10 +68,17 @@ func (c *EstadoProveedorController) Post() {
 // @router /:id [get]
 func (c *EstadoProveedorController) GetOne() {
 	idStr := c.Ctx.Input.Param(":id")
-	id, _ := strconv.Atoi(idStr)
+	// El Id de la ruta debe ser numérico: no se convierte en 0 ni se consulta la base
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		beeLogger.Log.Error(err.Error())
+		c.Data["message"] = "Error service GetOne: The request contains an incorrect parameter or no record exists"
+		c.Abort("404")
+	}
 	v, err := models.GetEstadoProveedorById(id)
 	if err != nil {
 		beeLogger.Log.Error(err.Error())
+		abortarSiBaseNoDisponible(&c.Controller, "GetOne", err)
 		c.Data["message"] = "Error service GetOne: The request contains an incorrect parameter or no record exists"
 		c.Abort("404")
 	} else {
@@ -136,8 +145,14 @@ func (c *EstadoProveedorController) GetAll() {
 	l, total, err := models.GetAllEstadoProveedor(query, fields, sortby, order, offset, limit)
 	if err != nil {
 		beeLogger.Log.Error(err.Error())
-		c.Data["message"] = "Error service GetAll: The request contains an incorrect parameter or no record exists"
-		c.Abort("404")
+		abortarSiBaseNoDisponible(&c.Controller, "GetAll", err)
+		if errors.Is(err, models.ErrSortInvalido) {
+			c.Data["message"] = "Error service GetAll: The request contains an invalid sortby or order parameter"
+			c.Abort("400")
+		} else {
+			c.Data["message"] = "Error service GetAll: The request contains an incorrect parameter or no record exists"
+			c.Abort("404")
+		}
 	} else {
 		if l == nil {
 			l = []interface{}{}
@@ -157,7 +172,13 @@ func (c *EstadoProveedorController) GetAll() {
 // @router /:id [put]
 func (c *EstadoProveedorController) Put() {
 	idStr := c.Ctx.Input.Param(":id")
-	id, _ := strconv.Atoi(idStr)
+	// El Id de la ruta debe ser numérico: no se convierte en 0 ni se consulta la base
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		beeLogger.Log.Error(err.Error())
+		c.Data["message"] = "Error service Put: The request contains an incorrect parameter or no record exists"
+		c.Abort("404")
+	}
 	v := models.EstadoProveedor{Id: id}
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err == nil {
 		if v.Id != id {
@@ -167,11 +188,19 @@ func (c *EstadoProveedorController) Put() {
 		if v.Id == 0 {
 			v.Id = id
 		}
+		_, errActual := models.GetEstadoProveedorById(id)
+		if errActual != nil {
+			beeLogger.Log.Error(errActual.Error())
+			abortarSiBaseNoDisponible(&c.Controller, "Put", errActual)
+			c.Data["message"] = "Error service Put: The request contains an incorrect parameter or no record exists"
+			c.Abort("404")
+		}
 		v.FechaModificacion = time_bogota.Tiempo_bogota()
 		if err := models.UpdateEstadoProveedorById(&v); err == nil {
 			c.Data["json"] = map[string]interface{}{"Success": true, "Status": "200", "Message": "Update successful", "Data": v}
 		} else {
 			beeLogger.Log.Error(err.Error())
+			abortarSiBaseNoDisponible(&c.Controller, "Put", err)
 			c.Data["message"] = "Error service Put: The request contains an incorrect data type or an invalid parameter"
 			c.Abort("400")
 		}
@@ -192,10 +221,17 @@ func (c *EstadoProveedorController) Put() {
 // @router /:id [delete]
 func (c *EstadoProveedorController) Delete() {
 	idStr := c.Ctx.Input.Param(":id")
-	id, _ := strconv.Atoi(idStr)
+	// El Id de la ruta debe ser numérico: no se convierte en 0 ni se consulta la base
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		beeLogger.Log.Error(err.Error())
+		c.Data["message"] = "Error service Delete: The request contains an incorrect parameter or no record exists"
+		c.Abort("404")
+	}
 	v, err := models.GetEstadoProveedorById(id)
 	if err != nil {
 		beeLogger.Log.Error(err.Error())
+		abortarSiBaseNoDisponible(&c.Controller, "Delete", err)
 		c.Data["message"] = "Error service Delete: The request contains an incorrect parameter or no record exists"
 		c.Abort("404")
 	}
@@ -205,7 +241,8 @@ func (c *EstadoProveedorController) Delete() {
 		c.Data["json"] = map[string]interface{}{"Success": true, "Status": "200", "Message": "Update successful", "Data": v}
 	} else {
 		beeLogger.Log.Error(err.Error())
-		c.Data["message"] = "Error service Put: The request contains an incorrect data type or an invalid parameter"
+		abortarSiBaseNoDisponible(&c.Controller, "Delete", err)
+		c.Data["message"] = "Error service Delete: The request contains an incorrect data type or an invalid parameter"
 		c.Abort("400")
 	}
 	c.ServeJSON()

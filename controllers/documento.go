@@ -2,6 +2,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"errors"
 	"strconv"
 	"strings"
 
@@ -26,6 +27,13 @@ func (c *DocumentoController) URLMapping() {
 	c.Mapping("Delete", c.Delete)
 }
 
+// obligatoriosDocumento son los campos de columnas NOT NULL que no son llave foránea: en POST y PUT
+// no pueden faltar, ser null ni, si son texto, estar vacíos.
+var obligatoriosDocumento = []string{
+	"TipoDocumentoId",
+	"Enlace",
+}
+
 // Post ...
 // @Title Post
 // @Description create Documento
@@ -36,6 +44,11 @@ func (c *DocumentoController) URLMapping() {
 func (c *DocumentoController) Post() {
 	var v models.Documento
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err == nil {
+		// Columnas NOT NULL que no son llave foránea: no pueden faltar, ser null ni estar vacías
+		if err := validarObligatorios(c.Ctx.Input.RequestBody, obligatoriosDocumento...); err != nil {
+			c.Data["message"] = "Error service POST: " + err.Error()
+			c.Abort("400")
+		}
 		// El Id lo asigna la base de datos (serial): se ignora el enviado por el cliente
 		v.Id = 0
 		v.Activo = true
@@ -46,6 +59,7 @@ func (c *DocumentoController) Post() {
 			c.Data["json"] = map[string]interface{}{"Success": true, "Status": "201", "Message": "Registration successful", "Data": v}
 		} else {
 			beeLogger.Log.Error(err.Error())
+			abortarSiBaseNoDisponible(&c.Controller, "POST", err)
 			c.Data["message"] = "Error service POST: The request contains an incorrect data type or an invalid parameter"
 			c.Abort("400")
 		}
@@ -66,10 +80,17 @@ func (c *DocumentoController) Post() {
 // @router /:id [get]
 func (c *DocumentoController) GetOne() {
 	idStr := c.Ctx.Input.Param(":id")
-	id, _ := strconv.Atoi(idStr)
+	// El Id de la ruta debe ser numérico: no se convierte en 0 ni se consulta la base
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		beeLogger.Log.Error(err.Error())
+		c.Data["message"] = "Error service GetOne: The request contains an incorrect parameter or no record exists"
+		c.Abort("404")
+	}
 	v, err := models.GetDocumentoById(id)
 	if err != nil {
 		beeLogger.Log.Error(err.Error())
+		abortarSiBaseNoDisponible(&c.Controller, "GetOne", err)
 		c.Data["message"] = "Error service GetOne: The request contains an incorrect parameter or no record exists"
 		c.Abort("404")
 	} else {
@@ -136,8 +157,14 @@ func (c *DocumentoController) GetAll() {
 	l, total, err := models.GetAllDocumento(query, fields, sortby, order, offset, limit)
 	if err != nil {
 		beeLogger.Log.Error(err.Error())
-		c.Data["message"] = "Error service GetAll: The request contains an incorrect parameter or no record exists"
-		c.Abort("404")
+		abortarSiBaseNoDisponible(&c.Controller, "GetAll", err)
+		if errors.Is(err, models.ErrSortInvalido) {
+			c.Data["message"] = "Error service GetAll: The request contains an invalid sortby or order parameter"
+			c.Abort("400")
+		} else {
+			c.Data["message"] = "Error service GetAll: The request contains an incorrect parameter or no record exists"
+			c.Abort("404")
+		}
 	} else {
 		if l == nil {
 			l = []interface{}{}
@@ -157,9 +184,20 @@ func (c *DocumentoController) GetAll() {
 // @router /:id [put]
 func (c *DocumentoController) Put() {
 	idStr := c.Ctx.Input.Param(":id")
-	id, _ := strconv.Atoi(idStr)
+	// El Id de la ruta debe ser numérico: no se convierte en 0 ni se consulta la base
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		beeLogger.Log.Error(err.Error())
+		c.Data["message"] = "Error service Put: The request contains an incorrect parameter or no record exists"
+		c.Abort("404")
+	}
 	v := models.Documento{Id: id}
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err == nil {
+		// Columnas NOT NULL que no son llave foránea: no pueden faltar, ser null ni estar vacías
+		if err := validarObligatorios(c.Ctx.Input.RequestBody, obligatoriosDocumento...); err != nil {
+			c.Data["message"] = "Error service Put: " + err.Error()
+			c.Abort("400")
+		}
 		if v.Id != id {
 			c.Data["message"] = "Error service Put: The id cannot be modified"
 			c.Abort("400")
@@ -167,11 +205,19 @@ func (c *DocumentoController) Put() {
 		if v.Id == 0 {
 			v.Id = id
 		}
+		_, errActual := models.GetDocumentoById(id)
+		if errActual != nil {
+			beeLogger.Log.Error(errActual.Error())
+			abortarSiBaseNoDisponible(&c.Controller, "Put", errActual)
+			c.Data["message"] = "Error service Put: The request contains an incorrect parameter or no record exists"
+			c.Abort("404")
+		}
 		v.FechaModificacion = time_bogota.Tiempo_bogota()
 		if err := models.UpdateDocumentoById(&v); err == nil {
 			c.Data["json"] = map[string]interface{}{"Success": true, "Status": "200", "Message": "Update successful", "Data": v}
 		} else {
 			beeLogger.Log.Error(err.Error())
+			abortarSiBaseNoDisponible(&c.Controller, "Put", err)
 			c.Data["message"] = "Error service Put: The request contains an incorrect data type or an invalid parameter"
 			c.Abort("400")
 		}
@@ -192,10 +238,17 @@ func (c *DocumentoController) Put() {
 // @router /:id [delete]
 func (c *DocumentoController) Delete() {
 	idStr := c.Ctx.Input.Param(":id")
-	id, _ := strconv.Atoi(idStr)
+	// El Id de la ruta debe ser numérico: no se convierte en 0 ni se consulta la base
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		beeLogger.Log.Error(err.Error())
+		c.Data["message"] = "Error service Delete: The request contains an incorrect parameter or no record exists"
+		c.Abort("404")
+	}
 	v, err := models.GetDocumentoById(id)
 	if err != nil {
 		beeLogger.Log.Error(err.Error())
+		abortarSiBaseNoDisponible(&c.Controller, "Delete", err)
 		c.Data["message"] = "Error service Delete: The request contains an incorrect parameter or no record exists"
 		c.Abort("404")
 	}
@@ -205,7 +258,8 @@ func (c *DocumentoController) Delete() {
 		c.Data["json"] = map[string]interface{}{"Success": true, "Status": "200", "Message": "Update successful", "Data": v}
 	} else {
 		beeLogger.Log.Error(err.Error())
-		c.Data["message"] = "Error service Put: The request contains an incorrect data type or an invalid parameter"
+		abortarSiBaseNoDisponible(&c.Controller, "Delete", err)
+		c.Data["message"] = "Error service Delete: The request contains an incorrect data type or an invalid parameter"
 		c.Abort("400")
 	}
 	c.ServeJSON()

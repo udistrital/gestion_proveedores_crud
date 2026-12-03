@@ -1533,6 +1533,9 @@ definitions:
         format: int64
       ProveedorId:
         $ref: '#/definitions/models.Proveedor'
+      UsuarioCreacionId:
+        type: integer
+        format: int64
       UsuarioModificacionId:
         type: integer
         format: int64
@@ -1560,6 +1563,9 @@ definitions:
       ProveedorId:
         $ref: '#/definitions/models.Proveedor'
       TipoCanalContactoId:
+        type: integer
+        format: int64
+      UsuarioCreacionId:
         type: integer
         format: int64
       UsuarioModificacionId:
@@ -1597,6 +1603,9 @@ definitions:
       TipoCuentaId:
         type: integer
         format: int64
+      UsuarioCreacionId:
+        type: integer
+        format: int64
       UsuarioModificacionId:
         type: integer
         format: int64
@@ -1620,6 +1629,9 @@ definitions:
       ProveedorId:
         $ref: '#/definitions/models.Proveedor'
       TipoDocumentoId:
+        type: integer
+        format: int64
+      UsuarioCreacionId:
         type: integer
         format: int64
       UsuarioModificacionId:
@@ -1647,6 +1659,9 @@ definitions:
         type: string
       ProveedorId:
         $ref: '#/definitions/models.Proveedor'
+      UsuarioCreacionId:
+        type: integer
+        format: int64
       UsuarioModificacionId:
         type: integer
         format: int64
@@ -1670,6 +1685,9 @@ definitions:
         format: int64
       ProveedorId:
         $ref: '#/definitions/models.Proveedor'
+      UsuarioCreacionId:
+        type: integer
+        format: int64
       UsuarioModificacionId:
         type: integer
         format: int64
@@ -1693,6 +1711,9 @@ definitions:
       PersonaJuridicaId:
         $ref: '#/definitions/models.ProveedorJuridico'
       TipoEntidadId:
+        type: integer
+        format: int64
+      UsuarioCreacionId:
         type: integer
         format: int64
       UsuarioModificacionId:
@@ -1721,6 +1742,9 @@ definitions:
         type: integer
         format: int64
       TipoProveedor:
+        type: integer
+        format: int64
+      UsuarioCreacionId:
         type: integer
         format: int64
       UsuarioModificacionId:
@@ -1770,6 +1794,9 @@ definitions:
       SujetoRetencion:
         type: boolean
       TipoConformacionId:
+        type: integer
+        format: int64
+      UsuarioCreacionId:
         type: integer
         format: int64
       UsuarioModificacionId:
@@ -1824,6 +1851,9 @@ definitions:
         type: boolean
       ResponsableIva:
         type: boolean
+      UsuarioCreacionId:
+        type: integer
+        format: int64
       UsuarioModificacionId:
         type: integer
         format: int64
@@ -1856,6 +1886,9 @@ definitions:
       RepresentanteId:
         type: integer
         format: int64
+      UsuarioCreacionId:
+        type: integer
+        format: int64
       UsuarioModificacionId:
         type: integer
         format: int64
@@ -1884,6 +1917,9 @@ definitions:
         $ref: '#/definitions/models.Proveedor'
       TituloObtenido:
         type: string
+      UsuarioCreacionId:
+        type: integer
+        format: int64
       UsuarioModificacionId:
         type: integer
         format: int64
