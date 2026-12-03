@@ -58,12 +58,7 @@ CREATE TABLE "proveedores"."cuenta_bancaria" (
 CREATE TABLE "proveedores"."documento" (
   "id" serial PRIMARY KEY,
   "tipo_documento_id" integer NOT NULL,
-  "tipo_soporte" varchar(50) NOT NULL,
-  "nuxeo_id" integer,
   "enlace" uuid NOT NULL,
-  "nombre" varchar(255),
-  "descripcion" varchar(255),
-  "tamano" bigint,
   "proveedor_id" integer NOT NULL,
   "activo" boolean NOT NULL DEFAULT (true),
   "fecha_creacion" timestamp NOT NULL DEFAULT (now()),
@@ -251,10 +246,6 @@ CREATE INDEX "pk_documento" ON "proveedores"."documento" ("id");
 
 CREATE INDEX "idx_documento_tipo_documento_id" ON "proveedores"."documento" ("tipo_documento_id");
 
-CREATE UNIQUE INDEX "uq_documento_proveedor_tipo_soporte" ON "proveedores"."documento" ("proveedor_id", "tipo_documento_id", "tipo_soporte");
-
-CREATE INDEX "idx_documento_tipo_soporte" ON "proveedores"."documento" ("tipo_soporte");
-
 CREATE INDEX "idx_documento_proveedor_id" ON "proveedores"."documento" ("proveedor_id");
 
 CREATE INDEX "idx_documento_activo" ON "proveedores"."documento" ("activo");
@@ -400,16 +391,6 @@ COMMENT ON COLUMN "proveedores"."estado_proveedor"."usuario_modificacion_id" IS 
 COMMENT ON COLUMN "proveedores"."cuenta_bancaria"."usuario_creacion_id" IS 'Posible referencia externa a Terceros CRUD';
 
 COMMENT ON COLUMN "proveedores"."cuenta_bancaria"."usuario_modificacion_id" IS 'Posible referencia externa a Terceros CRUD';
-
-COMMENT ON COLUMN "proveedores"."documento"."tipo_soporte" IS 'Soporte lógico: RUT, RUP o DECLARACION_RENTA';
-
-COMMENT ON COLUMN "proveedores"."documento"."nuxeo_id" IS 'Id del documento en documentos_crud/gestor documental';
-
-COMMENT ON COLUMN "proveedores"."documento"."nombre" IS 'Nombre original del archivo';
-
-COMMENT ON COLUMN "proveedores"."documento"."descripcion" IS 'Descripción funcional del soporte';
-
-COMMENT ON COLUMN "proveedores"."documento"."tamano" IS 'Tamaño del archivo en bytes';
 
 COMMENT ON COLUMN "proveedores"."documento"."usuario_creacion_id" IS 'Posible referencia externa a Terceros CRUD';
 

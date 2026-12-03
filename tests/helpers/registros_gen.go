@@ -96,12 +96,7 @@ func NuevoDocumento(t *testing.T) *models.Documento {
 	t.Helper()
 	return &models.Documento{
 		TipoDocumentoId:       1,
-		TipoSoporte:           "RUT",
-		NuxeoId:               Ptr(1),
 		Enlace:                "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
-		Nombre:                "documento.pdf",
-		Descripcion:           "Documento de prueba",
-		Tamano:                Ptr(int64(1024)),
 		ProveedorId:           &models.Proveedor{Id: CrearProveedor(t).Id},
 		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,

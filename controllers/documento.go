@@ -31,7 +31,6 @@ func (c *DocumentoController) URLMapping() {
 // no pueden faltar, ser null ni, si son texto, estar vacíos.
 var obligatoriosDocumento = []string{
 	"TipoDocumentoId",
-	"TipoSoporte",
 	"Enlace",
 }
 
