@@ -114,10 +114,10 @@ func TestPutProveedorJuridicoOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "CodigoPostal")
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaProveedorJuridico, cuerpo, []helpers.CampoOpcional{
-		{Campo: "CiudadOrigenId", Columna: "ciudad_origen_id", Valor: nil},
-		{Campo: "PaisOrigenId", Columna: "pais_origen_id", Valor: nil},
-		{Campo: "CodigoPostal", Columna: "codigo_postal", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "CiudadOrigenId", Columna: "ciudad_origen_id", Valor: nil, NoEnviada: false},
+		{Campo: "PaisOrigenId", Columna: "pais_origen_id", Valor: nil, NoEnviada: false},
+		{Campo: "CodigoPostal", Columna: "codigo_postal", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -129,10 +129,10 @@ func TestPutProveedorJuridicoOpcionalesNull(t *testing.T) {
 	cuerpo["CodigoPostal"] = nil
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaProveedorJuridico, cuerpo, []helpers.CampoOpcional{
-		{Campo: "CiudadOrigenId", Columna: "ciudad_origen_id", Valor: nil},
-		{Campo: "PaisOrigenId", Columna: "pais_origen_id", Valor: nil},
-		{Campo: "CodigoPostal", Columna: "codigo_postal", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "CiudadOrigenId", Columna: "ciudad_origen_id", Valor: nil, NoEnviada: false},
+		{Campo: "PaisOrigenId", Columna: "pais_origen_id", Valor: nil, NoEnviada: false},
+		{Campo: "CodigoPostal", Columna: "codigo_postal", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

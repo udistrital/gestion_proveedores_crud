@@ -98,9 +98,9 @@ func TestPutContactoOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "Extension")
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaContacto, cuerpo, []helpers.CampoOpcional{
-		{Campo: "NombreContacto", Columna: "nombre_contacto", Valor: nil},
-		{Campo: "Extension", Columna: "extension", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "NombreContacto", Columna: "nombre_contacto", Valor: nil, NoEnviada: false},
+		{Campo: "Extension", Columna: "extension", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -111,9 +111,9 @@ func TestPutContactoOpcionalesNull(t *testing.T) {
 	cuerpo["Extension"] = nil
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaContacto, cuerpo, []helpers.CampoOpcional{
-		{Campo: "NombreContacto", Columna: "nombre_contacto", Valor: nil},
-		{Campo: "Extension", Columna: "extension", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "NombreContacto", Columna: "nombre_contacto", Valor: nil, NoEnviada: false},
+		{Campo: "Extension", Columna: "extension", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

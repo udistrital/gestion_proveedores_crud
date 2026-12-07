@@ -95,9 +95,9 @@ func TestPutEstadoProveedorOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "Observacion")
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaEstadoProveedor, cuerpo, []helpers.CampoOpcional{
-		{Campo: "EstadoId", Columna: "estado_id", Valor: nil},
-		{Campo: "Observacion", Columna: "observacion", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "EstadoId", Columna: "estado_id", Valor: nil, NoEnviada: false},
+		{Campo: "Observacion", Columna: "observacion", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -108,9 +108,9 @@ func TestPutEstadoProveedorOpcionalesNull(t *testing.T) {
 	cuerpo["Observacion"] = nil
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaEstadoProveedor, cuerpo, []helpers.CampoOpcional{
-		{Campo: "EstadoId", Columna: "estado_id", Valor: nil},
-		{Campo: "Observacion", Columna: "observacion", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "EstadoId", Columna: "estado_id", Valor: nil, NoEnviada: false},
+		{Campo: "Observacion", Columna: "observacion", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

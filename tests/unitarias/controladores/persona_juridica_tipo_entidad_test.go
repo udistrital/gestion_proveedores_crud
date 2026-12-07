@@ -87,8 +87,8 @@ func TestPutPersonaJuridicaTipoEntidadOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "NombrePerfilEntidad")
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaPersonaJuridicaTipoEntidad, cuerpo, []helpers.CampoOpcional{
-		{Campo: "NombrePerfilEntidad", Columna: "nombre_perfil_entidad", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "NombrePerfilEntidad", Columna: "nombre_perfil_entidad", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -98,8 +98,8 @@ func TestPutPersonaJuridicaTipoEntidadOpcionalesNull(t *testing.T) {
 	cuerpo["NombrePerfilEntidad"] = nil
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaPersonaJuridicaTipoEntidad, cuerpo, []helpers.CampoOpcional{
-		{Campo: "NombrePerfilEntidad", Columna: "nombre_perfil_entidad", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "NombrePerfilEntidad", Columna: "nombre_perfil_entidad", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

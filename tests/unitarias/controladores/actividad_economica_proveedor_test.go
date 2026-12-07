@@ -78,7 +78,7 @@ func TestPutActividadEconomicaProveedorOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoActividadEconomicaProveedor(t)
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaActividadEconomicaProveedor, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -87,7 +87,7 @@ func TestPutActividadEconomicaProveedorOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoActividadEconomicaProveedor(t)
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaActividadEconomicaProveedor, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

@@ -90,8 +90,8 @@ func TestPutCuentaBancariaOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "MontoCapitalAutorizado")
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaCuentaBancaria, cuerpo, []helpers.CampoOpcional{
-		{Campo: "MontoCapitalAutorizado", Columna: "monto_capital_autorizado", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "MontoCapitalAutorizado", Columna: "monto_capital_autorizado", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -101,8 +101,8 @@ func TestPutCuentaBancariaOpcionalesNull(t *testing.T) {
 	cuerpo["MontoCapitalAutorizado"] = nil
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaCuentaBancaria, cuerpo, []helpers.CampoOpcional{
-		{Campo: "MontoCapitalAutorizado", Columna: "monto_capital_autorizado", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "MontoCapitalAutorizado", Columna: "monto_capital_autorizado", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

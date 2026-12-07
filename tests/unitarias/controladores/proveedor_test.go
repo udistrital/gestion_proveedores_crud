@@ -104,10 +104,10 @@ func TestPutProveedorOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "TerceroId")
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaProveedor, cuerpo, []helpers.CampoOpcional{
-		{Campo: "DescripcionPortafolio", Columna: "descripcion_portafolio", Valor: nil},
-		{Campo: "Consentimiento", Columna: "consentimiento", Valor: nil},
-		{Campo: "TerceroId", Columna: "tercero_id", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "DescripcionPortafolio", Columna: "descripcion_portafolio", Valor: nil, NoEnviada: false},
+		{Campo: "Consentimiento", Columna: "consentimiento", Valor: nil, NoEnviada: false},
+		{Campo: "TerceroId", Columna: "tercero_id", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -119,10 +119,10 @@ func TestPutProveedorOpcionalesNull(t *testing.T) {
 	cuerpo["TerceroId"] = nil
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaProveedor, cuerpo, []helpers.CampoOpcional{
-		{Campo: "DescripcionPortafolio", Columna: "descripcion_portafolio", Valor: nil},
-		{Campo: "Consentimiento", Columna: "consentimiento", Valor: nil},
-		{Campo: "TerceroId", Columna: "tercero_id", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "DescripcionPortafolio", Columna: "descripcion_portafolio", Valor: nil, NoEnviada: false},
+		{Campo: "Consentimiento", Columna: "consentimiento", Valor: nil, NoEnviada: false},
+		{Campo: "TerceroId", Columna: "tercero_id", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

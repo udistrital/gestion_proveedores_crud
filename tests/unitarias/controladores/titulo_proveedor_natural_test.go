@@ -80,7 +80,7 @@ func TestPutTituloProveedorNaturalOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoTituloProveedorNatural(t)
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaTituloProveedorNatural, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -89,7 +89,7 @@ func TestPutTituloProveedorNaturalOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoTituloProveedorNatural(t)
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaTituloProveedorNatural, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
