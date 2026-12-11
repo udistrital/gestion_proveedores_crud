@@ -2,6 +2,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"errors"
 	"strconv"
 	"strings"
 
@@ -26,6 +27,12 @@ func (c *ProveedorNaturalController) URLMapping() {
 	c.Mapping("Delete", c.Delete)
 }
 
+// obligatoriosProveedorNatural son los campos de columnas NOT NULL que no son llave foránea: en POST y PUT
+// no pueden faltar, ser null ni, si son texto, estar vacíos.
+var obligatoriosProveedorNatural = []string{
+	"PaisNacimientoId",
+}
+
 // Post ...
 // @Title Post
 // @Description create ProveedorNatural
@@ -36,6 +43,11 @@ func (c *ProveedorNaturalController) URLMapping() {
 func (c *ProveedorNaturalController) Post() {
 	var v models.ProveedorNatural
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err == nil {
+		// Columnas NOT NULL que no son llave foránea: no pueden faltar, ser null ni estar vacías
+		if err := validarObligatorios(c.Ctx.Input.RequestBody, obligatoriosProveedorNatural...); err != nil {
+			c.Data["message"] = "Error service POST: " + err.Error()
+			c.Abort("400")
+		}
 		// El Id no es autoincremental: debe ser el Id del proveedor (relación 1:1)
 		if v.Id <= 0 {
 			c.Data["message"] = "Error service POST: Id is required and must be the Id of an existing proveedor"
@@ -49,6 +61,7 @@ func (c *ProveedorNaturalController) Post() {
 			c.Data["json"] = map[string]interface{}{"Success": true, "Status": "201", "Message": "Registration successful", "Data": v}
 		} else {
 			beeLogger.Log.Error(err.Error())
+			abortarSiBaseNoDisponible(&c.Controller, "POST", err)
 			c.Data["message"] = "Error service POST: The request contains an incorrect data type or an invalid parameter"
 			c.Abort("400")
 		}
@@ -69,10 +82,17 @@ func (c *ProveedorNaturalController) Post() {
 // @router /:id [get]
 func (c *ProveedorNaturalController) GetOne() {
 	idStr := c.Ctx.Input.Param(":id")
-	id, _ := strconv.Atoi(idStr)
+	// El Id de la ruta debe ser numérico: no se convierte en 0 ni se consulta la base
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		beeLogger.Log.Error(err.Error())
+		c.Data["message"] = "Error service GetOne: The request contains an incorrect parameter or no record exists"
+		c.Abort("404")
+	}
 	v, err := models.GetProveedorNaturalById(id)
 	if err != nil {
 		beeLogger.Log.Error(err.Error())
+		abortarSiBaseNoDisponible(&c.Controller, "GetOne", err)
 		c.Data["message"] = "Error service GetOne: The request contains an incorrect parameter or no record exists"
 		c.Abort("404")
 	} else {
@@ -84,12 +104,12 @@ func (c *ProveedorNaturalController) GetOne() {
 // GetAll ...
 // @Title Get All
 // @Description get ProveedorNatural
-// @Param	query	query	string	false	"Filter. e.g. col1:v1,col2:v2 ..."
+// @Param	query	query	string	false	"Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2 o campo__icontains:a|b. Un | literal se escribe \|"
 // @Param	fields	query	string	false	"Fields returned. e.g. col1,col2 ..."
 // @Param	sortby	query	string	false	"Sorted-by fields. e.g. col1,col2 ..."
 // @Param	order	query	string	false	"Order corresponding to each sortby field, if single value, apply to all sortby fields. e.g. desc,asc ..."
-// @Param	limit	query	string	false	"Limit the size of result set. Must be an integer"
-// @Param	offset	query	string	false	"Start position of result set. Must be an integer"
+// @Param	limit	query	string	false	"Limit the size of result set. Must be a non-negative integer; 0 means no limit"
+// @Param	offset	query	string	false	"Start position of result set. Must be a non-negative integer"
 // @Success 200 {object} models.ProveedorNatural
 // @Failure 404 not found resource
 // @router / [get]
@@ -98,20 +118,18 @@ func (c *ProveedorNaturalController) GetAll() {
 	var sortby []string
 	var order []string
 	var query = make(map[string]string)
-	var limit int64 = 10
-	var offset int64
 
 	// fields: col1,col2,entity.col3
 	if v := c.GetString("fields"); v != "" {
 		fields = strings.Split(v, ",")
 	}
-	// limit: 10 (default is 10)
-	if v, err := c.GetInt64("limit"); err == nil {
-		limit = v
-	}
-	// offset: 0 (default is 0)
-	if v, err := c.GetInt64("offset"); err == nil {
-		offset = v
+	// limit y offset: valores no válidos responden 400; limit=0 significa sin límite
+	limit, offset, errPaginacion := parsearPaginacion(&c.Controller)
+	if errPaginacion != nil {
+		c.Ctx.Output.SetStatus(400)
+		c.Data["json"] = map[string]interface{}{"Success": false, "Status": "400", "Message": "Error service GetAll: invalid limit or offset parameter. limit and offset must be integers; limit 0 means no limit", "Data": nil}
+		c.ServeJSON()
+		return
 	}
 	// sortby: col1,col2
 	if v := c.GetString("sortby"); v != "" {
@@ -139,8 +157,14 @@ func (c *ProveedorNaturalController) GetAll() {
 	l, total, err := models.GetAllProveedorNatural(query, fields, sortby, order, offset, limit)
 	if err != nil {
 		beeLogger.Log.Error(err.Error())
-		c.Data["message"] = "Error service GetAll: The request contains an incorrect parameter or no record exists"
-		c.Abort("404")
+		abortarSiBaseNoDisponible(&c.Controller, "GetAll", err)
+		if errors.Is(err, models.ErrSortInvalido) || errors.Is(err, models.ErrFiltroInvalido) {
+			c.Data["message"] = "Error service GetAll: The request contains an invalid sortby, order or query parameter"
+			c.Abort("400")
+		} else {
+			c.Data["message"] = "Error service GetAll: The request contains an incorrect parameter or no record exists"
+			c.Abort("404")
+		}
 	} else {
 		if l == nil {
 			l = []interface{}{}
@@ -160,9 +184,20 @@ func (c *ProveedorNaturalController) GetAll() {
 // @router /:id [put]
 func (c *ProveedorNaturalController) Put() {
 	idStr := c.Ctx.Input.Param(":id")
-	id, _ := strconv.Atoi(idStr)
+	// El Id de la ruta debe ser numérico: no se convierte en 0 ni se consulta la base
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		beeLogger.Log.Error(err.Error())
+		c.Data["message"] = "Error service Put: The request contains an incorrect parameter or no record exists"
+		c.Abort("404")
+	}
 	v := models.ProveedorNatural{Id: id}
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err == nil {
+		// Columnas NOT NULL que no son llave foránea: no pueden faltar, ser null ni estar vacías
+		if err := validarObligatorios(c.Ctx.Input.RequestBody, obligatoriosProveedorNatural...); err != nil {
+			c.Data["message"] = "Error service Put: " + err.Error()
+			c.Abort("400")
+		}
 		if v.Id != id {
 			c.Data["message"] = "Error service Put: The id cannot be modified"
 			c.Abort("400")
@@ -170,11 +205,33 @@ func (c *ProveedorNaturalController) Put() {
 		if v.Id == 0 {
 			v.Id = id
 		}
+		almacenado, errActual := models.GetProveedorNaturalById(id)
+		if errActual != nil {
+			beeLogger.Log.Error(errActual.Error())
+			abortarSiBaseNoDisponible(&c.Controller, "Put", errActual)
+			c.Data["message"] = "Error service Put: The request contains an incorrect parameter or no record exists"
+			c.Abort("404")
+		}
+		// Los campos que el cuerpo omite conservan su valor almacenado (D3); usuario_creacion_id
+		// con valor no cambia por PUT (D2)
+		v = *almacenado
+		// json escribe sobre los punteros existentes: se limpia usuario_creacion_id para no
+		// modificar el valor almacenado
+		v.UsuarioCreacionId = nil
+		if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err != nil {
+			beeLogger.Log.Error(err.Error())
+			c.Data["message"] = "Error service Put: The request contains an incorrect data type or an invalid parameter"
+			c.Abort("400")
+		}
+		if almacenado.UsuarioCreacionId != nil {
+			v.UsuarioCreacionId = almacenado.UsuarioCreacionId
+		}
 		v.FechaModificacion = time_bogota.Tiempo_bogota()
 		if err := models.UpdateProveedorNaturalById(&v); err == nil {
 			c.Data["json"] = map[string]interface{}{"Success": true, "Status": "200", "Message": "Update successful", "Data": v}
 		} else {
 			beeLogger.Log.Error(err.Error())
+			abortarSiBaseNoDisponible(&c.Controller, "Put", err)
 			c.Data["message"] = "Error service Put: The request contains an incorrect data type or an invalid parameter"
 			c.Abort("400")
 		}
@@ -195,10 +252,17 @@ func (c *ProveedorNaturalController) Put() {
 // @router /:id [delete]
 func (c *ProveedorNaturalController) Delete() {
 	idStr := c.Ctx.Input.Param(":id")
-	id, _ := strconv.Atoi(idStr)
+	// El Id de la ruta debe ser numérico: no se convierte en 0 ni se consulta la base
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		beeLogger.Log.Error(err.Error())
+		c.Data["message"] = "Error service Delete: The request contains an incorrect parameter or no record exists"
+		c.Abort("404")
+	}
 	v, err := models.GetProveedorNaturalById(id)
 	if err != nil {
 		beeLogger.Log.Error(err.Error())
+		abortarSiBaseNoDisponible(&c.Controller, "Delete", err)
 		c.Data["message"] = "Error service Delete: The request contains an incorrect parameter or no record exists"
 		c.Abort("404")
 	}
@@ -208,7 +272,8 @@ func (c *ProveedorNaturalController) Delete() {
 		c.Data["json"] = map[string]interface{}{"Success": true, "Status": "200", "Message": "Update successful", "Data": v}
 	} else {
 		beeLogger.Log.Error(err.Error())
-		c.Data["message"] = "Error service Put: The request contains an incorrect data type or an invalid parameter"
+		abortarSiBaseNoDisponible(&c.Controller, "Delete", err)
+		c.Data["message"] = "Error service Delete: The request contains an incorrect data type or an invalid parameter"
 		c.Abort("400")
 	}
 	c.ServeJSON()

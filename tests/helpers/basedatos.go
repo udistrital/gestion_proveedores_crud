@@ -1,5 +1,8 @@
+// Código generado por scripts/generar_pruebas. NO EDITAR.
+// Para regenerar: go run ./scripts/generar_pruebas
+
 // Package helpers contiene utilidades compartidas por las pruebas unitarias
-// de los controladores.
+// y de integración.
 package helpers
 
 import (
@@ -99,4 +102,14 @@ func SinColumnas(fila map[string]interface{}, columnas ...string) map[string]int
 		delete(copia, c)
 	}
 	return copia
+}
+
+// Contar retorna la cantidad de registros de la tabla.
+func Contar(t *testing.T, tabla string) int {
+	t.Helper()
+	var total int
+	if err := orm.NewOrm().Raw("SELECT count(*) FROM " + tabla).QueryRow(&total); err != nil {
+		t.Fatalf("No se pudo contar los registros de %s: %v", tabla, err)
+	}
+	return total
 }

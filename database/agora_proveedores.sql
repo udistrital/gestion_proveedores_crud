@@ -8,6 +8,7 @@ CREATE TABLE "proveedores"."proveedor" (
   "tercero_id" integer,
   "activo" boolean NOT NULL DEFAULT (true),
   "fecha_creacion" timestamp NOT NULL DEFAULT (now()),
+  "usuario_creacion_id" integer,
   "fecha_modificacion" timestamp,
   "usuario_modificacion_id" integer
 );
@@ -22,6 +23,7 @@ CREATE TABLE "proveedores"."contacto" (
   "extension" varchar(10),
   "activo" boolean NOT NULL DEFAULT (true),
   "fecha_creacion" timestamp NOT NULL DEFAULT (now()),
+  "usuario_creacion_id" integer,
   "fecha_modificacion" timestamp,
   "usuario_modificacion_id" integer
 );
@@ -33,6 +35,7 @@ CREATE TABLE "proveedores"."estado_proveedor" (
   "observacion" varchar(100),
   "activo" boolean NOT NULL DEFAULT (true),
   "fecha_creacion" timestamp NOT NULL DEFAULT (now()),
+  "usuario_creacion_id" integer,
   "fecha_modificacion" timestamp,
   "usuario_modificacion_id" integer
 );
@@ -47,6 +50,7 @@ CREATE TABLE "proveedores"."cuenta_bancaria" (
   "proveedor_id" integer NOT NULL,
   "activo" boolean NOT NULL DEFAULT (true),
   "fecha_creacion" timestamp NOT NULL DEFAULT (now()),
+  "usuario_creacion_id" integer,
   "fecha_modificacion" timestamp,
   "usuario_modificacion_id" integer
 );
@@ -58,6 +62,7 @@ CREATE TABLE "proveedores"."documento" (
   "proveedor_id" integer NOT NULL,
   "activo" boolean NOT NULL DEFAULT (true),
   "fecha_creacion" timestamp NOT NULL DEFAULT (now()),
+  "usuario_creacion_id" integer,
   "fecha_modificacion" timestamp,
   "usuario_modificacion_id" integer
 );
@@ -84,6 +89,7 @@ CREATE TABLE "proveedores"."proveedor_natural" (
   "experiencia_profesional" integer,
   "activo" boolean NOT NULL DEFAULT (true),
   "fecha_creacion" timestamp NOT NULL DEFAULT (now()),
+  "usuario_creacion_id" integer,
   "fecha_modificacion" timestamp,
   "usuario_modificacion_id" integer
 );
@@ -94,6 +100,7 @@ CREATE TABLE "proveedores"."perfil_proveedor" (
   "proveedor_id" integer NOT NULL,
   "activo" boolean NOT NULL DEFAULT (true),
   "fecha_creacion" timestamp NOT NULL DEFAULT (now()),
+  "usuario_creacion_id" integer,
   "fecha_modificacion" timestamp,
   "usuario_modificacion_id" integer
 );
@@ -106,6 +113,7 @@ CREATE TABLE "proveedores"."titulo_proveedor_natural" (
   "perfil_id" integer NOT NULL,
   "activo" boolean NOT NULL DEFAULT (true),
   "fecha_creacion" timestamp NOT NULL DEFAULT (now()),
+  "usuario_creacion_id" integer,
   "fecha_modificacion" timestamp,
   "usuario_modificacion_id" integer
 );
@@ -127,6 +135,7 @@ CREATE TABLE "proveedores"."proveedor_juridico" (
   "responsable_iva" boolean NOT NULL,
   "activo" boolean NOT NULL DEFAULT (true),
   "fecha_creacion" timestamp NOT NULL DEFAULT (now()),
+  "usuario_creacion_id" integer,
   "fecha_modificacion" timestamp,
   "usuario_modificacion_id" integer
 );
@@ -137,6 +146,7 @@ CREATE TABLE "proveedores"."actividad_economica_proveedor" (
   "actividad_economica_id" integer NOT NULL,
   "activo" boolean NOT NULL DEFAULT (true),
   "fecha_creacion" timestamp NOT NULL DEFAULT (now()),
+  "usuario_creacion_id" integer,
   "fecha_modificacion" timestamp,
   "usuario_modificacion_id" integer
 );
@@ -147,6 +157,7 @@ CREATE TABLE "proveedores"."representacion" (
   "representante_id" integer NOT NULL,
   "activo" boolean NOT NULL DEFAULT (true),
   "fecha_creacion" timestamp NOT NULL DEFAULT (now()),
+  "usuario_creacion_id" integer,
   "fecha_modificacion" timestamp,
   "usuario_modificacion_id" integer
 );
@@ -158,6 +169,7 @@ CREATE TABLE "proveedores"."persona_juridica_tipo_entidad" (
   "persona_juridica_id" integer NOT NULL,
   "activo" boolean NOT NULL DEFAULT (true),
   "fecha_creacion" timestamp NOT NULL DEFAULT (now()),
+  "usuario_creacion_id" integer,
   "fecha_modificacion" timestamp,
   "usuario_modificacion_id" integer
 );
@@ -171,6 +183,8 @@ CREATE INDEX "idx_proveedor_tercero_id" ON "proveedores"."proveedor" ("tercero_i
 CREATE INDEX "idx_proveedor_activo" ON "proveedores"."proveedor" ("activo");
 
 CREATE INDEX "idx_proveedor_fecha_creacion" ON "proveedores"."proveedor" ("fecha_creacion");
+
+CREATE INDEX "idx_proveedor_usuario_creacion_id" ON "proveedores"."proveedor" ("usuario_creacion_id");
 
 CREATE INDEX "idx_proveedor_fecha_modificacion" ON "proveedores"."proveedor" ("fecha_modificacion");
 
@@ -186,6 +200,8 @@ CREATE INDEX "idx_contacto_activo" ON "proveedores"."contacto" ("activo");
 
 CREATE INDEX "idx_contacto_fecha_creacion" ON "proveedores"."contacto" ("fecha_creacion");
 
+CREATE INDEX "idx_contacto_usuario_creacion_id" ON "proveedores"."contacto" ("usuario_creacion_id");
+
 CREATE INDEX "idx_contacto_fecha_modificacion" ON "proveedores"."contacto" ("fecha_modificacion");
 
 CREATE INDEX "idx_contacto_usuario_modificacion_id" ON "proveedores"."contacto" ("usuario_modificacion_id");
@@ -199,6 +215,8 @@ CREATE INDEX "idx_estado_proveedor_proveedor_id" ON "proveedores"."estado_provee
 CREATE INDEX "idx_estado_proveedor_activo" ON "proveedores"."estado_proveedor" ("activo");
 
 CREATE INDEX "idx_estado_proveedor_fecha_creacion" ON "proveedores"."estado_proveedor" ("fecha_creacion");
+
+CREATE INDEX "idx_estado_proveedor_usuario_creacion_id" ON "proveedores"."estado_proveedor" ("usuario_creacion_id");
 
 CREATE INDEX "idx_estado_proveedor_fecha_modificacion" ON "proveedores"."estado_proveedor" ("fecha_modificacion");
 
@@ -218,6 +236,8 @@ CREATE INDEX "idx_cuenta_bancaria_activo" ON "proveedores"."cuenta_bancaria" ("a
 
 CREATE INDEX "idx_cuenta_bancaria_fecha_creacion" ON "proveedores"."cuenta_bancaria" ("fecha_creacion");
 
+CREATE INDEX "idx_cuenta_bancaria_usuario_creacion_id" ON "proveedores"."cuenta_bancaria" ("usuario_creacion_id");
+
 CREATE INDEX "idx_cuenta_bancaria_fecha_modificacion" ON "proveedores"."cuenta_bancaria" ("fecha_modificacion");
 
 CREATE INDEX "idx_cuenta_bancaria_usuario_modificacion_id" ON "proveedores"."cuenta_bancaria" ("usuario_modificacion_id");
@@ -232,6 +252,8 @@ CREATE INDEX "idx_documento_activo" ON "proveedores"."documento" ("activo");
 
 CREATE INDEX "idx_documento_fecha_creacion" ON "proveedores"."documento" ("fecha_creacion");
 
+CREATE INDEX "idx_documento_usuario_creacion_id" ON "proveedores"."documento" ("usuario_creacion_id");
+
 CREATE INDEX "idx_documento_fecha_modificacion" ON "proveedores"."documento" ("fecha_modificacion");
 
 CREATE INDEX "idx_documento_usuario_modificacion_id" ON "proveedores"."documento" ("usuario_modificacion_id");
@@ -243,6 +265,8 @@ CREATE INDEX "idx_proveedor_natural_pais_nacimiento_id" ON "proveedores"."provee
 CREATE INDEX "idx_proveedor_natural_activo" ON "proveedores"."proveedor_natural" ("activo");
 
 CREATE INDEX "idx_proveedor_natural_fecha_creacion" ON "proveedores"."proveedor_natural" ("fecha_creacion");
+
+CREATE INDEX "idx_proveedor_natural_usuario_creacion_id" ON "proveedores"."proveedor_natural" ("usuario_creacion_id");
 
 CREATE INDEX "idx_proveedor_natural_fecha_modificacion" ON "proveedores"."proveedor_natural" ("fecha_modificacion");
 
@@ -258,13 +282,15 @@ CREATE INDEX "idx_perfil_proveedor_activo" ON "proveedores"."perfil_proveedor" (
 
 CREATE INDEX "idx_perfil_proveedor_fecha_creacion" ON "proveedores"."perfil_proveedor" ("fecha_creacion");
 
+CREATE INDEX "idx_perfil_proveedor_usuario_creacion_id" ON "proveedores"."perfil_proveedor" ("usuario_creacion_id");
+
 CREATE INDEX "idx_perfil_proveedor_fecha_modificacion" ON "proveedores"."perfil_proveedor" ("fecha_modificacion");
 
 CREATE INDEX "idx_perfil_proveedor_usuario_modificacion_id" ON "proveedores"."perfil_proveedor" ("usuario_modificacion_id");
 
 CREATE INDEX "pk_titulo_proveedor_natural" ON "proveedores"."titulo_proveedor_natural" ("id");
 
-CREATE INDEX "idx_titulo_proveedor_natural_nucleo_basico_conocimiento_snies_id" ON "proveedores"."titulo_proveedor_natural" ("nucleo_basico_conocimiento_snies_id");
+CREATE INDEX "idx_ttl_prvdr_ntrl_ncl_bsc_cncmnt_sns_id" ON "proveedores"."titulo_proveedor_natural" ("nucleo_basico_conocimiento_snies_id");
 
 CREATE INDEX "idx_titulo_proveedor_natural_proveedor_id" ON "proveedores"."titulo_proveedor_natural" ("proveedor_id");
 
@@ -273,6 +299,8 @@ CREATE INDEX "idx_titulo_proveedor_natural_perfil_id" ON "proveedores"."titulo_p
 CREATE INDEX "idx_titulo_proveedor_natural_activo" ON "proveedores"."titulo_proveedor_natural" ("activo");
 
 CREATE INDEX "idx_titulo_proveedor_natural_fecha_creacion" ON "proveedores"."titulo_proveedor_natural" ("fecha_creacion");
+
+CREATE INDEX "idx_titulo_proveedor_natural_usuario_creacion_id" ON "proveedores"."titulo_proveedor_natural" ("usuario_creacion_id");
 
 CREATE INDEX "idx_titulo_proveedor_natural_fecha_modificacion" ON "proveedores"."titulo_proveedor_natural" ("fecha_modificacion");
 
@@ -294,6 +322,8 @@ CREATE INDEX "idx_proveedor_juridico_activo" ON "proveedores"."proveedor_juridic
 
 CREATE INDEX "idx_proveedor_juridico_fecha_creacion" ON "proveedores"."proveedor_juridico" ("fecha_creacion");
 
+CREATE INDEX "idx_proveedor_juridico_usuario_creacion_id" ON "proveedores"."proveedor_juridico" ("usuario_creacion_id");
+
 CREATE INDEX "idx_proveedor_juridico_fecha_modificacion" ON "proveedores"."proveedor_juridico" ("fecha_modificacion");
 
 CREATE INDEX "idx_proveedor_juridico_usuario_modificacion_id" ON "proveedores"."proveedor_juridico" ("usuario_modificacion_id");
@@ -307,6 +337,8 @@ CREATE INDEX "idx_actividad_economica_proveedor_actividad_economica_id" ON "prov
 CREATE INDEX "idx_actividad_economica_proveedor_activo" ON "proveedores"."actividad_economica_proveedor" ("activo");
 
 CREATE INDEX "idx_actividad_economica_proveedor_fecha_creacion" ON "proveedores"."actividad_economica_proveedor" ("fecha_creacion");
+
+CREATE INDEX "idx_actividad_economica_proveedor_usuario_creacion_id" ON "proveedores"."actividad_economica_proveedor" ("usuario_creacion_id");
 
 CREATE INDEX "idx_actividad_economica_proveedor_fecha_modificacion" ON "proveedores"."actividad_economica_proveedor" ("fecha_modificacion");
 
@@ -322,6 +354,8 @@ CREATE INDEX "idx_representacion_activo" ON "proveedores"."representacion" ("act
 
 CREATE INDEX "idx_representacion_fecha_creacion" ON "proveedores"."representacion" ("fecha_creacion");
 
+CREATE INDEX "idx_representacion_usuario_creacion_id" ON "proveedores"."representacion" ("usuario_creacion_id");
+
 CREATE INDEX "idx_representacion_fecha_modificacion" ON "proveedores"."representacion" ("fecha_modificacion");
 
 CREATE INDEX "idx_representacion_usuario_modificacion_id" ON "proveedores"."representacion" ("usuario_modificacion_id");
@@ -336,31 +370,57 @@ CREATE INDEX "idx_persona_juridica_tipo_entidad_activo" ON "proveedores"."person
 
 CREATE INDEX "idx_persona_juridica_tipo_entidad_fecha_creacion" ON "proveedores"."persona_juridica_tipo_entidad" ("fecha_creacion");
 
+CREATE INDEX "idx_persona_juridica_tipo_entidad_usuario_creacion_id" ON "proveedores"."persona_juridica_tipo_entidad" ("usuario_creacion_id");
+
 CREATE INDEX "idx_persona_juridica_tipo_entidad_fecha_modificacion" ON "proveedores"."persona_juridica_tipo_entidad" ("fecha_modificacion");
 
 CREATE INDEX "idx_persona_juridica_tipo_entidad_usuario_modificacion_id" ON "proveedores"."persona_juridica_tipo_entidad" ("usuario_modificacion_id");
 
+COMMENT ON COLUMN "proveedores"."proveedor"."usuario_creacion_id" IS 'Posible referencia externa a Terceros CRUD';
+
 COMMENT ON COLUMN "proveedores"."proveedor"."usuario_modificacion_id" IS 'Posible referencia externa a Terceros CRUD';
+
+COMMENT ON COLUMN "proveedores"."contacto"."usuario_creacion_id" IS 'Posible referencia externa a Terceros CRUD';
 
 COMMENT ON COLUMN "proveedores"."contacto"."usuario_modificacion_id" IS 'Posible referencia externa a Terceros CRUD';
 
+COMMENT ON COLUMN "proveedores"."estado_proveedor"."usuario_creacion_id" IS 'Posible referencia externa a Terceros CRUD';
+
 COMMENT ON COLUMN "proveedores"."estado_proveedor"."usuario_modificacion_id" IS 'Posible referencia externa a Terceros CRUD';
+
+COMMENT ON COLUMN "proveedores"."cuenta_bancaria"."usuario_creacion_id" IS 'Posible referencia externa a Terceros CRUD';
 
 COMMENT ON COLUMN "proveedores"."cuenta_bancaria"."usuario_modificacion_id" IS 'Posible referencia externa a Terceros CRUD';
 
+COMMENT ON COLUMN "proveedores"."documento"."usuario_creacion_id" IS 'Posible referencia externa a Terceros CRUD';
+
 COMMENT ON COLUMN "proveedores"."documento"."usuario_modificacion_id" IS 'Posible referencia externa a Terceros CRUD';
+
+COMMENT ON COLUMN "proveedores"."proveedor_natural"."usuario_creacion_id" IS 'Posible referencia externa a Terceros CRUD';
 
 COMMENT ON COLUMN "proveedores"."proveedor_natural"."usuario_modificacion_id" IS 'Posible referencia externa a Terceros CRUD';
 
+COMMENT ON COLUMN "proveedores"."perfil_proveedor"."usuario_creacion_id" IS 'Posible referencia externa a Terceros CRUD';
+
 COMMENT ON COLUMN "proveedores"."perfil_proveedor"."usuario_modificacion_id" IS 'Posible referencia externa a Terceros CRUD';
+
+COMMENT ON COLUMN "proveedores"."titulo_proveedor_natural"."usuario_creacion_id" IS 'Posible referencia externa a Terceros CRUD';
 
 COMMENT ON COLUMN "proveedores"."titulo_proveedor_natural"."usuario_modificacion_id" IS 'Posible referencia externa a Terceros CRUD';
 
+COMMENT ON COLUMN "proveedores"."proveedor_juridico"."usuario_creacion_id" IS 'Posible referencia externa a Terceros CRUD';
+
 COMMENT ON COLUMN "proveedores"."proveedor_juridico"."usuario_modificacion_id" IS 'Posible referencia externa a Terceros CRUD';
+
+COMMENT ON COLUMN "proveedores"."actividad_economica_proveedor"."usuario_creacion_id" IS 'Posible referencia externa a Terceros CRUD';
 
 COMMENT ON COLUMN "proveedores"."actividad_economica_proveedor"."usuario_modificacion_id" IS 'Posible referencia externa a Terceros CRUD';
 
+COMMENT ON COLUMN "proveedores"."representacion"."usuario_creacion_id" IS 'Posible referencia externa a Terceros CRUD';
+
 COMMENT ON COLUMN "proveedores"."representacion"."usuario_modificacion_id" IS 'Posible referencia externa a Terceros CRUD';
+
+COMMENT ON COLUMN "proveedores"."persona_juridica_tipo_entidad"."usuario_creacion_id" IS 'Posible referencia externa a Terceros CRUD';
 
 COMMENT ON COLUMN "proveedores"."persona_juridica_tipo_entidad"."usuario_modificacion_id" IS 'Posible referencia externa a Terceros CRUD';
 
