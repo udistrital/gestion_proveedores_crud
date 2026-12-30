@@ -1,4 +1,4 @@
-# gestion_personas_crud
+# gestion_proveedores_crud
 
 El API provee la gestión de proveedores para el sistema de gestión de personas Ágora con su información financiera y de contacto.
 
@@ -36,8 +36,8 @@ GESTION_PERSONAS_CRUD_PGSCHEMA=[esquema BD]
 ```shell
 mkdir -p $GOPATH/src/github.com/udistrital
 cd $GOPATH/src/github.com/udistrital
-git clone https://github.com/udistrital/gestion_personas_crud.git
-cd gestion_personas_crud
+git clone https://github.com/udistrital/gestion_proveedores_crud.git
+cd gestion_proveedores_crud
 ```
 
 #### Ejecución para Desarrollo
@@ -59,7 +59,7 @@ Compile el proyecto y la imagen:
 ```shell
 go mod tidy
 go build -o main
-docker build -t gestion_personas_crud .
+docker build -t gestion_proveedores_crud .
 ```
 
 Para ejecutar el servicio en un contenedor. Requiere una base de datos [PostgreSQL](https://github.com/udistrital/lineamientos_oas/blob/master/instalacion_de_herramientas/postgres.md) con el esquema y las tablas requeridas. Ejecute `database/agora_proveedores.sql` para prepararla y luego:
@@ -67,7 +67,7 @@ Para ejecutar el servicio en un contenedor. Requiere una base de datos [PostgreS
 ```shell
 cp .env.example .env # Configurar las variables de entorno
 set -a && source .env && set +a
-docker run --name gestion_personas_crud -p "$GESTION_PERSONAS_CRUD_HTTP_PORT:$GESTION_PERSONAS_CRUD_HTTP_PORT" --env-file .env gestion_personas_crud
+docker run --name gestion_proveedores_crud -p "$GESTION_PERSONAS_CRUD_HTTP_PORT:$GESTION_PERSONAS_CRUD_HTTP_PORT" --env-file .env gestion_proveedores_crud
 ```
 
 ### Ejecución con Docker Compose
@@ -94,7 +94,7 @@ Pruebas unitarias de controladores (`tests/controllers`), según el [lineamiento
 
 ```shell
 # Cargar las variables de conexión
-set -a; source environment.env; set +a
+set -a; source .env; set +a
 
 # Ejecutar las pruebas
 cd tests
@@ -116,20 +116,20 @@ El generador también advierte cuando un modelo no coincide con el script SQL (c
 
 ## Estado CI
 
-| Develop | Relese 0.0.1 | Master |
+| Develop | Release 0.1.2 | Master |
 | -- | -- | -- |
-| [![Build Status](https://hubci.portaloas.udistrital.edu.co/api/badges/udistrital/gestion_personas_crud/status.svg?ref=refs/heads/develop)](https://hubci.portaloas.udistrital.edu.co/udistrital/gestion_personas_crud/) | [![Build Status](https://hubci.portaloas.udistrital.edu.co/api/badges/udistrital/gestion_personas_crud/status.svg?ref=refs/heads/release/0.0.1)](https://hubci.portaloas.udistrital.edu.co/udistrital/gestion_personas_crud/) | [![Build Status](https://hubci.portaloas.udistrital.edu.co/api/badges/udistrital/gestion_personas_crud/status.svg)](https://hubci.portaloas.udistrital.edu.co/udistrital/gestion_personas_crud/) |
+| [![Build Status](https://hubci.portaloas.udistrital.edu.co/api/badges/udistrital/gestion_proveedores_crud/status.svg?ref=refs/heads/develop)](https://hubci.portaloas.udistrital.edu.co/udistrital/gestion_proveedores_crud/) | [![Build Status](https://hubci.portaloas.udistrital.edu.co/api/badges/udistrital/gestion_proveedores_crud/status.svg?ref=refs/heads/release/0.1.2)](https://hubci.portaloas.udistrital.edu.co/udistrital/gestion_proveedores_crud/) | [![Build Status](https://hubci.portaloas.udistrital.edu.co/api/badges/udistrital/gestion_proveedores_crud/status.svg?ref=refs/heads/master)](https://hubci.portaloas.udistrital.edu.co/udistrital/gestion_proveedores_crud/) |
 
 ## Modelo de Datos
 
-[Modelo de Datos API CRUD Gestion Personas](https://github.com/udistrital/gestion_personas_crud/blob/develop/database/agora_proveedores.svg)
+[Modelo de Datos API CRUD Gestión de Proveedores](https://github.com/udistrital/gestion_proveedores_crud/blob/develop/database/agora_proveedores.svg)
 
 ## Licencia
 
-This file is part of gestion_personas_crud.
+This file is part of gestion_proveedores_crud.
 
-gestion_personas_crud is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+gestion_proveedores_crud is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
-gestion_personas_crud is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+gestion_proveedores_crud is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-You should have received a copy of the GNU General Public License along with novedades_crud. If not, see [https://www.gnu.org/licenses/](https://www.gnu.org/licenses/).
+You should have received a copy of the GNU General Public License along with gestion_proveedores_crud. If not, see [https://www.gnu.org/licenses/](https://www.gnu.org/licenses/).
